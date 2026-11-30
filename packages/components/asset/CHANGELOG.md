@@ -1,5 +1,15 @@
 # Change Log
 
+## 6.36.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-core@6.36.0
+  - @contentful/f36-icon@6.36.0
+  - @contentful/f36-icons@6.36.0
+  - @contentful/f36-typography@6.36.0
+
 ## 6.35.0
 
 ### Patch Changes

@@ -1,1 +1,1 @@
-{"**F36 Modal** `v6.35.0`":["- Add `modalHeaderProps` to BasicModal for consistency with DisplayModal and ConfirmationModal. `headerProps` is deprecated and will be removed in v7.\n"]}
+{"**F36 Modal** `v6.35.0`":["- Add `modalHeaderProps` to BasicModal for consistency with DisplayModal and ConfirmationModal. `headerProps` is deprecated and will be removed in v7.\n"],"**F36 Modal** `v6.36.0`":["- Add `shouldDisableCloseButton` to `Modal` to disable the header close button, e.g. while an async action is pending.\n"]}

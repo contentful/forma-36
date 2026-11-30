@@ -1,5 +1,13 @@
 # Change Log
 
+## 6.36.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-core@6.36.0
+  - @contentful/f36-skeleton@6.36.0
+
 ## 6.35.0
 
 ### Patch Changes

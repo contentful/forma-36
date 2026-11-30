@@ -1,5 +1,19 @@
 # Change Log
 
+## 6.36.0
+
+### Minor Changes
+
+- [#3812](https://github.com/contentful/forma-36/pull/3812) [`33afbf7`](https://github.com/contentful/forma-36/commit/33afbf796b1b87247835da67cb0dbdc8dfbae13f) Thanks [@Lelith](https://github.com/Lelith)! - Add `shouldDisableCloseButton` to `Modal` to disable the header close button, e.g. while an async action is pending.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-button@6.36.0
+  - @contentful/f36-core@6.36.0
+  - @contentful/f36-icons@6.36.0
+  - @contentful/f36-typography@6.36.0
+
 ## 6.35.0
 
 ### Minor Changes

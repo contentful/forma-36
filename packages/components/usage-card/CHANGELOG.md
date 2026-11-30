@@ -1,5 +1,17 @@
 # @contentful/f36-usage-card
 
+## 6.36.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-card@6.36.0
+  - @contentful/f36-core@6.36.0
+  - @contentful/f36-icons@6.36.0
+  - @contentful/f36-text-link@6.36.0
+  - @contentful/f36-tooltip@6.36.0
+  - @contentful/f36-typography@6.36.0
+
 ## 6.35.0
 
 ### Patch Changes
