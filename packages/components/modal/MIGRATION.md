@@ -128,7 +128,7 @@ and the tests that cover the file.
 - [ ] No `onClose` on `Modal.Header`
 - [ ] No `ModalConfirm` or `ModalConfirmProps` imports
 - [ ] No deprecation warnings from `[Modal]` in the browser console during development
-- [ ] Modals with a close button that should not have one are checked: the header shows it whenever the `Modal` has an `onClose`
+- [ ] Modals with a close button that should not have one are checked: the header shows it whenever the `Modal` has an `onClose`. To block closing during an async action, use `shouldDisableCloseButton` on the `Modal`
 - [ ] Forms whose submit button moved into `controls` still submit
 
 ## Support

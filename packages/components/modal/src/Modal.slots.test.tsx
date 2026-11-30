@@ -91,6 +91,21 @@ describe('header and controls slots', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ['Modal.Header', <Modal.Header key="h" title="Slot title" />],
+    ['Modal.DisplayHeader', <Modal.DisplayHeader key="h" title="Slot title" />],
+  ])(
+    'disables the %s close button with shouldDisableCloseButton',
+    async (_, header) => {
+      const onClose = vi.fn();
+      renderSlots({ onClose, header, shouldDisableCloseButton: true });
+      const closeButton = screen.getByRole('button', { name: 'Close' });
+      expect(closeButton).toBeDisabled();
+      await user.click(closeButton);
+      expect(onClose).not.toHaveBeenCalled();
+    },
+  );
+
   it('closes on esc when dismissable', async () => {
     const onClose = vi.fn();
     renderSlots({ onClose });

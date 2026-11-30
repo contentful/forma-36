@@ -70,6 +70,11 @@ export interface ModalProps extends CommonProps {
    */
   shouldCloseOnEscapePress?: boolean;
   /**
+   * Disables the header close button
+   * @default false
+   */
+  shouldDisableCloseButton?: boolean;
+  /**
    * Indicating if modal is centered or linked to the top
    * @default center
    */
@@ -163,6 +168,7 @@ export const Modal = ({
   position = 'center',
   shouldCloseOnEscapePress = true,
   shouldCloseOnOverlayClick = true,
+  shouldDisableCloseButton = false,
   size = 'medium',
   testId = 'cf-ui-modal',
   topOffset = '50px',
@@ -210,8 +216,13 @@ export const Modal = ({
 
   const { onClose, closeIconLabel } = otherProps;
   const contextValue = React.useMemo(
-    () => ({ registerTitleIds, onClose, closeIconLabel }),
-    [registerTitleIds, onClose, closeIconLabel],
+    () => ({
+      registerTitleIds,
+      onClose,
+      closeIconLabel,
+      shouldDisableCloseButton,
+    }),
+    [registerTitleIds, onClose, closeIconLabel, shouldDisableCloseButton],
   );
 
   // explicit aria props win over the ids reported by the header
@@ -227,6 +238,7 @@ export const Modal = ({
     position,
     shouldCloseOnEscapePress,
     shouldCloseOnOverlayClick,
+    shouldDisableCloseButton,
     size,
     testId,
     topOffset,
