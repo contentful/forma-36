@@ -125,7 +125,7 @@ export interface ModalProps extends CommonProps {
 
   /**
    * Optional props to override ModalHeader behaviour
-   * @deprecated Use the `header` slot and pass the props to `Modal.Header` directly, or `headerProps` on `BasicModal`.
+   * @deprecated Use the `header` slot and pass the props to `Modal.Header` directly, or `modalHeaderProps` on `BasicModal`.
    */
   modalHeaderProps?: Partial<ModalHeaderProps>;
 
