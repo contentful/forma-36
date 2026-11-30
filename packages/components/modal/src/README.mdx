@@ -21,7 +21,7 @@ import { Modal } from '@contentful/f36-components';
 import { Modal } from '@contentful/f36-modal';
 ```
 
-> **⚠️ Deprecated props**: `title`, `subtitle` and `modalHeaderProps` on `Modal`, and `onClose` on `Modal.Header`, are deprecated and will be removed in the next major version (v7).
+> **⚠️ Deprecated props**: `title`, `subtitle` and `modalHeaderProps` on `Modal`, `onClose` on `Modal.Header`, and `headerProps` on `BasicModal` (use `modalHeaderProps`), are deprecated and will be removed in the next major version (v7).
 > Use the `header` and `controls` slots instead. See the [migration guide](https://github.com/contentful/forma-36/blob/main/packages/components/modal/MIGRATION.md).
 
 ## Content and slots
@@ -97,7 +97,7 @@ The title and subtitle receive generated ids, which `Modal` uses for `aria-label
 
 ### BasicModal
 
-`BasicModal` is a shortcut for a modal with a title. Pass `title` and `subtitle` directly; use `headerProps` for any other `Modal.Header` props.
+`BasicModal` is a shortcut for a modal with a title. Pass `title` and `subtitle` directly; use `modalHeaderProps` for any other `Modal.Header` props.
 
 ```jsx file=../examples/BasicModalComponentExample.tsx
 

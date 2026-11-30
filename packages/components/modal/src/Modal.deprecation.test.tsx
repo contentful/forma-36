@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import React from 'react';
 import { cleanup, render, waitFor } from '@testing-library/react';
 
-import { Modal } from './';
+import { BasicModal, Modal } from './';
 
 // Remove after v7 (deprecated props are gone).
 // Kept in its own file: warnDeprecated dedupes per module, so other tests
@@ -57,6 +57,26 @@ it('warns once for the deprecated Modal.Header `onClose` prop', () => {
   expect(warn).toHaveBeenCalledTimes(1);
   expect(warn).toHaveBeenCalledWith(
     expect.stringMatching(/^\[ModalHeader\] `onClose` is deprecated/),
+  );
+});
+
+it('warns once for the deprecated BasicModal `headerProps` prop', () => {
+  const modal = (
+    <BasicModal
+      isShown
+      onClose={() => {}}
+      title="Title"
+      headerProps={{ testId: 'header' }}
+    >
+      Content
+    </BasicModal>
+  );
+  const { rerender } = render(modal);
+  rerender(modal);
+
+  expect(warn).toHaveBeenCalledTimes(1);
+  expect(warn).toHaveBeenCalledWith(
+    expect.stringMatching(/^\[BasicModal\] `headerProps` is deprecated/),
   );
 });
 

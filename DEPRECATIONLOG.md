@@ -24,6 +24,14 @@ This log tracks all deprecated features and components in Forma 36. For details 
 - **Migration**: Use `ConfirmationModal` and `ConfirmationModalProps` instead; the `v7-modal` codemod renames the imports and usages
 - **Guide**: [Migration documentation](./packages/components/modal/MIGRATION.md)
 
+### BasicModal prop `headerProps` (`@contentful/f36-modal`)
+
+- **Deprecated**: 2026-11-30
+- **Deprecated In**: v6.x.x
+- **Removal Planned**: next Major (v7)
+- **Reason**: Renamed to `modalHeaderProps` to match `DisplayModal` and `ConfirmationModal`. The accepted props are unchanged.
+- **Migration**: Rename `headerProps` to `modalHeaderProps` on `BasicModal`
+
 ### Pill (`@contentful/f36-pill`)
 
 - **Deprecated**: 2026-05-21

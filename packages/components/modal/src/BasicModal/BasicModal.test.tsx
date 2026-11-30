@@ -50,3 +50,20 @@ it('renders header, content and controls without a11y issues', async () => {
   expect(onClose).toHaveBeenCalledTimes(1);
   await expectNoA11yViolations(baseElement);
 });
+
+it('forwards modalHeaderProps to the header without warning', () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  render(
+    <BasicModal
+      isShown
+      onClose={() => {}}
+      title="Basic title"
+      modalHeaderProps={{ testId: 'custom-header' }}
+    >
+      Content
+    </BasicModal>,
+  );
+  expect(screen.getByTestId('custom-header')).toHaveTextContent('Basic title');
+  expect(warn).not.toHaveBeenCalled();
+  warn.mockRestore();
+});
