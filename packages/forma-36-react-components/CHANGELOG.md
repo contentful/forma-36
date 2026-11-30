@@ -1,5 +1,51 @@
 # Change Log
 
+## 6.35.0
+
+### Patch Changes
+
+- Updated dependencies [[`356dbf8`](https://github.com/contentful/forma-36/commit/356dbf898d5b2266422ba4fccc2159512de21ba8)]:
+  - @contentful/f36-modal@6.35.0
+  - @contentful/f36-accordion@6.35.0
+  - @contentful/f36-asset@6.35.0
+  - @contentful/f36-autocomplete@6.35.0
+  - @contentful/f36-avatar@6.35.0
+  - @contentful/f36-badge@6.35.0
+  - @contentful/f36-button@6.35.0
+  - @contentful/f36-card@6.35.0
+  - @contentful/f36-collapse@6.35.0
+  - @contentful/f36-copybutton@6.35.0
+  - @contentful/f36-core@6.35.0
+  - @contentful/f36-datetime@6.35.0
+  - @contentful/f36-datepicker@6.35.0
+  - @contentful/f36-drag-handle@6.35.0
+  - @contentful/f36-entity-list@6.35.0
+  - @contentful/f36-empty-state@6.35.0
+  - @contentful/f36-forms@6.35.0
+  - @contentful/f36-header@6.35.0
+  - @contentful/f36-icon@6.35.0
+  - @contentful/f36-image@6.35.0
+  - @contentful/f36-layout@6.35.0
+  - @contentful/f36-list@6.35.0
+  - @contentful/f36-menu@6.35.0
+  - @contentful/f36-multiselect@6.35.0
+  - @contentful/f36-navlist@6.35.0
+  - @contentful/f36-note@6.35.0
+  - @contentful/f36-notification@6.35.0
+  - @contentful/f36-pagination@6.35.0
+  - @contentful/f36-pill@6.35.0
+  - @contentful/f36-progress-stepper@6.35.0
+  - @contentful/f36-popover@6.35.0
+  - @contentful/f36-skeleton@6.35.0
+  - @contentful/f36-spinner@6.35.0
+  - @contentful/f36-table@6.35.0
+  - @contentful/f36-tabs@6.35.0
+  - @contentful/f36-text-link@6.35.0
+  - @contentful/f36-tooltip@6.35.0
+  - @contentful/f36-typography@6.35.0
+  - @contentful/f36-usage-card@6.35.0
+  - @contentful/f36-usage-count@6.35.0
+
 ## 6.34.0
 
 ### Patch Changes

@@ -1,5 +1,19 @@
 # Change Log
 
+## 6.35.0
+
+### Minor Changes
+
+- [#3811](https://github.com/contentful/forma-36/pull/3811) [`356dbf8`](https://github.com/contentful/forma-36/commit/356dbf898d5b2266422ba4fccc2159512de21ba8) Thanks [@Lelith](https://github.com/Lelith)! - Add `modalHeaderProps` to BasicModal for consistency with DisplayModal and ConfirmationModal. `headerProps` is deprecated and will be removed in v7.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-button@6.35.0
+  - @contentful/f36-core@6.35.0
+  - @contentful/f36-icons@6.35.0
+  - @contentful/f36-typography@6.35.0
+
 ## 6.34.0
 
 ### Patch Changes
