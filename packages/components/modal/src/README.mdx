@@ -70,6 +70,7 @@ Don't use `Modal`:
 ### General usage
 
 The close button in `Modal.Header` is wired to the modal's `onClose` automatically.
+To keep users from closing the modal while an async action is pending, set `shouldDisableCloseButton` (and `shouldCloseOnEscapePress`/`shouldCloseOnOverlayClick` to `false`) instead of removing `onClose`.
 
 ```jsx file=../examples/ModalGeneralUsageExample.tsx
 

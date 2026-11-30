@@ -46,5 +46,6 @@ export const useModalHeader = ({
     subtitleId: resolvedSubtitleId,
     onClose: onClose ?? context?.onClose,
     closeIconLabel: closeIconLabel ?? context?.closeIconLabel ?? 'Close',
+    shouldDisableCloseButton: context?.shouldDisableCloseButton ?? false,
   };
 };

@@ -14,6 +14,7 @@ export type ModalContextType = {
   registerTitleIds: (ids: ModalIds) => () => void;
   onClose?: ReactModal.Props['onRequestClose'];
   closeIconLabel?: string;
+  shouldDisableCloseButton?: boolean;
 };
 
 const ModalContext = React.createContext<ModalContextType | undefined>(

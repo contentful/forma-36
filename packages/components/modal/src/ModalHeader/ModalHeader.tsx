@@ -64,6 +64,7 @@ export const ModalHeaderBase = ({
     subtitleId: resolvedSubtitleId,
     onClose: resolvedOnClose,
     closeIconLabel,
+    shouldDisableCloseButton,
   } = useModalHeader({
     title,
     subtitle,
@@ -119,6 +120,7 @@ export const ModalHeaderBase = ({
             size="small"
             icon={<XIcon size="small" />}
             onClick={resolvedOnClose}
+            isDisabled={shouldDisableCloseButton}
           />
         </Flex>
       )}

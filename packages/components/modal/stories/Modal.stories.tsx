@@ -301,7 +301,11 @@ export const WithDisplayHeader: StoryFn<ModalProps> = () => {
   );
 };
 
-export const NotDismissable: StoryFn<ModalProps> = () => {
+export const NotDismissable: StoryFn<ModalProps> = ({
+  shouldCloseOnEscapePress,
+  shouldCloseOnOverlayClick,
+  shouldDisableCloseButton,
+}) => {
   const [isShown, setShown] = useState(true);
   const close = () => setShown(false);
 
@@ -311,8 +315,9 @@ export const NotDismissable: StoryFn<ModalProps> = () => {
       <Modal
         isShown={isShown}
         onClose={close}
-        shouldCloseOnEscapePress={false}
-        shouldCloseOnOverlayClick={false}
+        shouldCloseOnEscapePress={shouldCloseOnEscapePress}
+        shouldCloseOnOverlayClick={shouldCloseOnOverlayClick}
+        shouldDisableCloseButton={shouldDisableCloseButton}
         header={<Modal.Header title="Not dismissable" />}
         controls={
           <Modal.Controls>
@@ -322,8 +327,14 @@ export const NotDismissable: StoryFn<ModalProps> = () => {
           </Modal.Controls>
         }
       >
-        Can not be closed by outside click or escape
+        Can not be closed by outside click, escape or the close button
       </Modal>
     </div>
   );
+};
+
+NotDismissable.args = {
+  shouldCloseOnEscapePress: false,
+  shouldCloseOnOverlayClick: false,
+  shouldDisableCloseButton: true,
 };
