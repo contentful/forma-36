@@ -8,6 +8,16 @@ The Changelog gives an overview of the changes we've made to Forma 36
 
 <!-- CHANGELOG:INSERT -->
 
+## 02-12-2026
+
+**F36 Modal** `v6.35.0`
+
+- Add `modalHeaderProps` to BasicModal for consistency with DisplayModal and ConfirmationModal. `headerProps` is deprecated and will be removed in v7.
+
+**F36 Modal** `v6.36.0`
+
+- Add `shouldDisableCloseButton` to `Modal` to disable the header close button, e.g. while an async action is pending.
+
 ## 28-11-2026
 
 **F36 Icons** `v6.34.0`
