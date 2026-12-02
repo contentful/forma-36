@@ -95,8 +95,22 @@ Example of the ProgressStepper with only previous steps clickable.
 When the ProgressStepper renders in the horizontal orientation with labels, the component will have extra width on the sides of the first and last steps.
 This extra width is necessary in order to accommodate the centering of the labels under each step.
 This example demonstrates this extra width so that consumers of this component can plan accordingly in designs, as the ProgressStepper component will not be the same width as the content area.
+To align the stepper with the content area instead, use [flush edge alignment](#edge-alignment).
 
 ```jsx file=./examples/ProgressStepperHorizontalWidthLimitation.tsx
+
+```
+
+### Edge alignment
+
+By default, `edgeAlignment` is `inset`: the first and last steps keep extra space at the container edges, as described above.
+Set `edgeAlignment="flush"` to align the first step with the start and the last step with the end of the container, so the stepper lines up with the surrounding content.
+The space between the circles stays even.
+When labels are used, the first label is aligned to the start and the last label to the end, so no label extends beyond the container. Labels of the middle steps stay centered under their circle and wrap when there is not enough room.
+
+`edgeAlignment` only applies to the horizontal orientation and is ignored when `orientation` is `vertical`.
+
+```jsx file=./examples/ProgressStepperFlushExample.tsx
 
 ```
 
