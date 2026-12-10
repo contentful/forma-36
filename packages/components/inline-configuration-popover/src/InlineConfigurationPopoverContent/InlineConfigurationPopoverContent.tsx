@@ -1,0 +1,100 @@
+import React from 'react';
+import { cx } from '@emotion/css';
+import { Popover, usePopoverContext } from '@contentful/f36-popover';
+import { useId, type ExpandProps } from '@contentful/f36-core';
+import { useInlineConfigurationPopoverContext } from '../InlineConfigurationPopoverContext';
+import {
+  InlineConfigurationPopoverPanel,
+  type InlineConfigurationPopoverPanelProps,
+} from '../InlineConfigurationPopoverPanel/InlineConfigurationPopoverPanel';
+import { getInlineConfigurationPopoverContentStyles } from './InlineConfigurationPopoverContent.styles';
+
+export type InlineConfigurationPopoverContentProps = Omit<
+  InlineConfigurationPopoverPanelProps,
+  'onClose' | 'focusOnMount' | 'titleId' | 'descriptionId'
+>;
+
+/**
+ * The dialog: a `Popover.Content` holding a Panel. It's only rendered while
+ * open. Focus goes to the first setting on open, and back to the trigger (or
+ * the root's `fallbackFocusRef`) when it closes with focus inside.
+ *
+ * `testId` and `className` apply to the dialog container, not to the Panel.
+ */
+export const InlineConfigurationPopoverContent = React.forwardRef<
+  HTMLElement,
+  ExpandProps<InlineConfigurationPopoverContentProps>
+>(function InlineConfigurationPopoverContent(props, ref) {
+  const { isOpen } = useInlineConfigurationPopoverContext(
+    'InlineConfigurationPopover.Content',
+  );
+  return isOpen ? <OpenContent {...props} propRef={ref} /> : null;
+});
+
+InlineConfigurationPopoverContent.displayName =
+  'InlineConfigurationPopoverContent';
+
+function OpenContent(
+  props: InlineConfigurationPopoverContentProps & {
+    propRef: React.ForwardedRef<HTMLElement>;
+  },
+) {
+  const {
+    propRef,
+    className,
+    testId = 'cf-ui-inline-configuration-popover-content',
+    ...panelProps
+  } = props;
+  const { onClose, fallbackFocusRef } = useInlineConfigurationPopoverContext(
+    'InlineConfigurationPopover.Content',
+  );
+  const styles = getInlineConfigurationPopoverContentStyles();
+  const popover = usePopoverContext();
+  const titleId = useId(undefined, 'inline-configuration-popover-title');
+  const descriptionId = useId(
+    undefined,
+    'inline-configuration-popover-description',
+  );
+  const hasDescription = Boolean(panelProps.description);
+  const setDescriptionId = popover?.setDescriptionId;
+
+  React.useEffect(() => {
+    setDescriptionId?.(hasDescription ? descriptionId : undefined);
+    return () => setDescriptionId?.(undefined);
+  }, [setDescriptionId, hasDescription, descriptionId]);
+
+  const node = React.useRef<HTMLElement | null>(null);
+  const opener = popover?.refs.domReference;
+
+  React.useLayoutEffect(
+    () => () => {
+      if (!node.current?.contains(document.activeElement)) return;
+      const trigger = opener?.current as HTMLElement | null | undefined;
+      const usable = trigger?.isConnected && !trigger.hasAttribute('disabled');
+      (usable ? trigger : fallbackFocusRef?.current)?.focus();
+    },
+    [opener, fallbackFocusRef],
+  );
+
+  return (
+    <Popover.Content
+      ref={(element) => {
+        if (element) node.current = element;
+        if (typeof propRef === 'function') propRef(element);
+        else if (propRef) propRef.current = element;
+      }}
+      id={popover?.context.floatingId}
+      aria-labelledby={titleId}
+      className={cx(styles.container, className)}
+      testId={testId}
+    >
+      <InlineConfigurationPopoverPanel
+        {...panelProps}
+        titleId={titleId}
+        descriptionId={hasDescription ? descriptionId : undefined}
+        focusOnMount
+        onClose={onClose}
+      />
+    </Popover.Content>
+  );
+}
