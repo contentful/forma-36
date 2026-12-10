@@ -102,30 +102,30 @@ describe('InlineConfigurationPopover', () => {
     expect(screen.getByTestId('my-content')).toHaveClass('custom');
   });
 
-  it('focuses the first field on open', async () => {
-    await renderOpen();
+  it('keeps focus in a field while the parent re-renders', async () => {
+    const { user } = await renderOpen();
+    await user.click(screen.getByLabelText('Value'));
+    await user.keyboard('abc');
     expect(screen.getByLabelText('Value')).toHaveFocus();
   });
 
-  it('focuses the title when the body has nothing to focus', async () => {
-    render(
-      <InlineConfigurationPopover isOpen>
-        <InlineConfigurationPopover.TriggerButton title="Edit" />
-        <InlineConfigurationPopover.Content title="Blog post">
-          <p>Nothing to set</p>
-        </InlineConfigurationPopover.Content>
-      </InlineConfigurationPopover>,
-    );
-    expect(screen.getByRole('heading', { name: 'Blog post' })).toHaveFocus();
+  it('closes with Escape while the dialog itself has focus', async () => {
+    const { user } = await renderOpen();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(edit()).toHaveFocus();
   });
 
-  it('puts Move panel and Close panel before the settings', async () => {
+  it('starts focus at the top and tabs down in visual order', async () => {
     const { user } = await renderOpen();
 
-    await user.tab({ shift: true });
-    expect(screen.getByRole('button', { name: 'Close panel' })).toHaveFocus();
-    await user.tab({ shift: true });
+    expect(screen.getByRole('dialog')).toHaveFocus();
+    await user.tab();
     expect(screen.getByRole('button', { name: 'Move panel' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Close panel' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByLabelText('Value')).toHaveFocus();
   });
 
   it('stays open on an outside click and when tabbing out and back', async () => {
@@ -191,22 +191,16 @@ describe('InlineConfigurationPopover', () => {
     expect(screen.getByRole('button', { name: 'Outside' })).toHaveFocus();
   });
 
-  it('moves with the direction buttons and keeps focus on them', async () => {
+  it('moves with the arrow keys on the drag handle and keeps focus on it', async () => {
     const { user, dialog } = await renderOpen();
     const panel = dialog.firstElementChild as HTMLElement;
-    const move = screen.getByRole('button', { name: 'Move panel' });
+    const handle = screen.getByRole('button', { name: 'Move panel' });
 
-    await user.click(move);
-    const right = screen.getByRole('button', { name: 'Move right' });
-    await user.click(right);
-    await user.keyboard('{Enter}');
+    handle.focus();
+    await user.keyboard('{ArrowRight}{ArrowRight}{Shift>}{ArrowDown}{/Shift}');
 
-    expect(panel).toHaveStyle({ translate: '32px 0px' });
-    expect(right).toHaveFocus();
-
-    await user.keyboard('{Escape}');
-    expect(screen.queryByRole('button', { name: 'Move right' })).toBeNull();
-    expect(move).toHaveFocus();
+    expect(panel).toHaveStyle({ translate: '32px 64px' });
+    expect(handle).toHaveFocus();
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
@@ -224,7 +218,7 @@ describe('InlineConfigurationPopover', () => {
 
     drag(screen.getByRole('heading', { name: 'Blog post' }));
     expect(panel).toHaveStyle({ translate: '20px 15px' });
-    expect(screen.getByLabelText('Value')).toHaveFocus();
+    expect(screen.getByRole('dialog')).toHaveFocus();
 
     await user.keyboard('{Escape}');
     await user.click(edit());
@@ -239,8 +233,7 @@ describe('InlineConfigurationPopover', () => {
   });
 
   it('has no accessibility violations', async () => {
-    const { user } = await renderOpen();
-    await user.click(screen.getByRole('button', { name: 'Move panel' }));
+    await renderOpen();
     await act(async () => {});
     await expectNoA11yViolations(document.body);
   });

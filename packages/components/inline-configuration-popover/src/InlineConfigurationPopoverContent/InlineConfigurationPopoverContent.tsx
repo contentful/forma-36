@@ -11,12 +11,12 @@ import { getInlineConfigurationPopoverContentStyles } from './InlineConfiguratio
 
 export type InlineConfigurationPopoverContentProps = Omit<
   InlineConfigurationPopoverPanelProps,
-  'onClose' | 'focusOnMount' | 'titleId' | 'descriptionId'
+  'onClose' | 'titleId' | 'descriptionId'
 >;
 
 /**
  * The dialog: a `Popover.Content` holding a Panel. It's only rendered while
- * open. Focus goes to the first setting on open, and back to the trigger (or
+ * open. Focus goes to the dialog on open, and back to the trigger (or
  * the root's `fallbackFocusRef`) when it closes with focus inside.
  *
  * `testId` and `className` apply to the dialog container, not to the Panel.
@@ -65,6 +65,21 @@ function OpenContent(
 
   const node = React.useRef<HTMLElement | null>(null);
   const hasFocus = React.useRef(false);
+
+  React.useEffect(() => {
+    node.current?.focus({ preventScroll: true });
+  }, []);
+
+  React.useEffect(() => {
+    const dialog = node.current;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.target !== dialog) return;
+      event.preventDefault();
+      onClose?.();
+    };
+    dialog?.addEventListener('keydown', closeOnEscape);
+    return () => dialog?.removeEventListener('keydown', closeOnEscape);
+  }, [onClose]);
   const opener = popover?.refs.domReference;
 
   React.useLayoutEffect(
@@ -104,7 +119,6 @@ function OpenContent(
         {...panelProps}
         titleId={titleId}
         descriptionId={hasDescription ? descriptionId : undefined}
-        focusOnMount
         onClose={onClose}
       />
     </Popover.Content>

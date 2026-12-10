@@ -40,9 +40,19 @@ export function usePanelMove(
   React.useEffect(() => () => drag.current?.abort(), []);
 
   const dragProps = {
-    onMouseDown: (event: React.MouseEvent) => event.preventDefault(),
+    onMouseDown: (event: React.MouseEvent) => {
+      if (!(event.target as Element).closest('button:not([data-drag-handle])'))
+        event.preventDefault();
+    },
     onPointerDown: (event: React.PointerEvent) => {
-      if (event.button !== 0) return;
+      const control = (event.target as Element).closest(
+        'button, input, select, textarea, a',
+      );
+      if (
+        event.button !== 0 ||
+        (control && !control.matches('[data-drag-handle]'))
+      )
+        return;
       let { clientX: x, clientY: y } = event;
       const controller = (drag.current = new AbortController());
       const { signal } = controller;

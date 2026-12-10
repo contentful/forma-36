@@ -44,7 +44,7 @@ The trigger takes a text label or an icon:
 
 ### Draggable, with a footer
 
-With `isDraggable`, a Move panel button reveals four direction buttons, and the title bar can be dragged. The position resets when the panel closes.
+With `isDraggable`, a drag handle appears before the title. Drag the header to move the panel, or focus the handle and use the arrow keys (Shift for bigger steps). The position resets when the panel closes.
 
 ```jsx file=examples/InlineConfigurationPopoverBasicExample.tsx
 
@@ -85,8 +85,8 @@ The panel lines up with the whole row while the row's button is the trigger. Onl
 - **Trigger:** a native button with `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls` pointing at the dialog.
 - **Dialog:** `role="dialog"`, named by the title. It isn't modal: no `aria-modal`, no inert, no focus trap.
 - **Dismissal:** only the trigger, the Close panel button and Escape close it. Clicking or tabbing outside doesn't, and neither does opening a nested Menu or Select. Escape goes to the innermost interaction first: a nested popup, then move mode, then the panel.
-- **Focus on open:** the first enabled setting, or the title. Tab order is Move panel, Close panel, then the settings.
+- **Focus on open:** the dialog itself, so screen readers announce its title and description. Tab then goes top to bottom: Move panel, Close panel, the settings, the footer.
 - **Focus on close:** closing from inside returns focus to the trigger, or to `fallbackFocusRef` if the trigger is gone or disabled. A close while focus is elsewhere leaves focus alone.
-- **Moving:** direction buttons move the panel by 16px within the viewport. Focus stays on the pressed button; Escape or toggling Move off returns it to Move panel.
-- **Labels:** default names are "Close panel", "Move panel" and "Move up/down/left/right", overridable with `labels`. They never include the title.
+- **Moving:** with the drag handle focused, the arrow keys move the panel by 16px (64px with Shift) within the viewport. Focus stays on the handle. Moving is optional: every setting works without it, and the panel always opens on-screen.
+- **Labels:** default names are "Close panel" and "Move panel", overridable with `labels`. They never include the title.
 - **Portal:** the panel renders next to the trigger by default so it follows the trigger in tab order. A portalled panel is last in the tab order. Set `usePortal` only if an ancestor clips overflow.

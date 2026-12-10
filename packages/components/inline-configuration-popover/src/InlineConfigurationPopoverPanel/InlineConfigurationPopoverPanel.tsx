@@ -1,14 +1,7 @@
 import React from 'react';
 import { cx } from '@emotion/css';
 import { IconButton } from '@contentful/f36-button';
-import {
-  ArrowDownIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowsOutCardinalIcon,
-  ArrowUpIcon,
-  XIcon,
-} from '@contentful/f36-icons';
+import { DotsSixVerticalIcon, XIcon } from '@contentful/f36-icons';
 import {
   useId,
   type CommonProps,
@@ -19,24 +12,17 @@ import { usePopoverContext } from '@contentful/f36-popover';
 import { MOVE_STEP, usePanelMove } from '../usePanelMove';
 import { getInlineConfigurationPopoverPanelStyles } from './InlineConfigurationPopoverPanel.styles';
 
-const FOCUSABLE =
-  ':is(input:not([type=hidden]), select, textarea, button, a[href], [tabindex]):not(:disabled, [tabindex="-1"])';
-
 const DEFAULT_LABELS = {
   close: 'Close panel',
   move: 'Move panel',
-  up: 'Move up',
-  down: 'Move down',
-  left: 'Move left',
-  right: 'Move right',
 };
 
-const DIRECTIONS = [
-  ['up', ArrowUpIcon, 0, -1],
-  ['down', ArrowDownIcon, 0, 1],
-  ['left', ArrowLeftIcon, -1, 0],
-  ['right', ArrowRightIcon, 1, 0],
-] as const;
+const ARROWS: Record<string, [number, number]> = {
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+};
 
 export type InlineConfigurationPopoverPanelProps = PropsWithHTMLElement<
   CommonProps & {
@@ -49,8 +35,9 @@ export type InlineConfigurationPopoverPanelProps = PropsWithHTMLElement<
     /** The settings. They scroll when the panel reaches its maximum height */
     children?: React.ReactNode;
     /**
-     * Shows a Move panel button with direction buttons, and lets people drag
-     * the title bar. The position resets when the panel unmounts.
+     * Shows a drag handle before the title. Drag the header to move the
+     * panel, or focus the handle and use the arrow keys (Shift for bigger
+     * steps). The position resets when the panel unmounts.
      *
      * @default false
      */
@@ -59,13 +46,6 @@ export type InlineConfigurationPopoverPanelProps = PropsWithHTMLElement<
      * Shows the Close panel button, which also handles Escape
      */
     onClose?: () => void;
-    /**
-     * Moves focus into the panel when it mounts: to the first enabled
-     * setting, or to the title when there is none
-     *
-     * @default false
-     */
-    focusOnMount?: boolean;
     /** Id of the title, for `aria-labelledby` on a surrounding dialog */
     titleId?: string;
     /** Id of the description, for `aria-describedby` on a surrounding dialog */
@@ -91,7 +71,6 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
     children,
     isDraggable = false,
     onClose,
-    focusOnMount = false,
     titleId: titleIdProp,
     descriptionId,
     labels: labelsProp,
@@ -105,10 +84,6 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
   const titleId = titleIdProp ?? generatedId;
   const styles = getInlineConfigurationPopoverPanelStyles();
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const titleRef = React.useRef<HTMLHeadingElement>(null);
-  const bodyRef = React.useRef<HTMLDivElement>(null);
-  const moveButtonRef = React.useRef<HTMLButtonElement>(null);
-  const [isMoving, setIsMoving] = React.useState(false);
   const popover = usePopoverContext();
   const position = !popover
     ? undefined
@@ -116,12 +91,6 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
       ? `${popover.x},${popover.y}`
       : null;
   const { moveBy, dragProps, style } = usePanelMove(panelRef, position);
-
-  React.useEffect(() => {
-    if (!focusOnMount) return;
-    const first = bodyRef.current?.querySelector<HTMLElement>(FOCUSABLE);
-    (first ?? titleRef.current)?.focus({ preventScroll: true });
-  }, [focusOnMount]);
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
@@ -135,12 +104,15 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
       return;
     }
     event.preventDefault();
-    if (isMoving) {
-      setIsMoving(false);
-      moveButtonRef.current?.focus();
-    } else {
-      onClose?.();
-    }
+    onClose?.();
+  };
+
+  const handleArrowKey = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    const direction = ARROWS[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    const step = event.shiftKey ? MOVE_STEP * 4 : MOVE_STEP;
+    moveBy(direction[0] * step, direction[1] * step);
   };
 
   return (
@@ -157,17 +129,23 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
       data-test-id={testId}
       onKeyDown={handleKeyDown}
     >
-      <div className={styles.header}>
-        <div
-          className={cx(styles.titleBar, isDraggable && styles.draggable)}
-          {...(isDraggable ? dragProps : {})}
-        >
-          <h2
-            id={titleId}
-            ref={titleRef}
-            tabIndex={-1}
-            className={styles.title}
+      <div
+        className={cx(styles.header, isDraggable && styles.draggable)}
+        {...(isDraggable ? dragProps : {})}
+      >
+        {isDraggable && (
+          <button
+            type="button"
+            className={styles.handle}
+            aria-label={labels.move}
+            data-drag-handle
+            onKeyDown={handleArrowKey}
           >
+            <DotsSixVerticalIcon size="small" />
+          </button>
+        )}
+        <div className={styles.titleBar}>
+          <h2 id={titleId} className={styles.title}>
             {title}
           </h2>
           {description && (
@@ -176,29 +154,6 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
             </div>
           )}
         </div>
-        {isDraggable && (
-          <IconButton
-            ref={moveButtonRef}
-            variant="transparent"
-            size="small"
-            icon={<ArrowsOutCardinalIcon size="small" />}
-            aria-label={labels.move}
-            aria-pressed={isMoving}
-            onClick={() => setIsMoving(!isMoving)}
-          />
-        )}
-        {isDraggable &&
-          isMoving &&
-          DIRECTIONS.map(([name, Icon, dx, dy]) => (
-            <IconButton
-              key={name}
-              variant="transparent"
-              size="small"
-              icon={<Icon size="small" />}
-              aria-label={labels[name]}
-              onClick={() => moveBy(dx * MOVE_STEP, dy * MOVE_STEP)}
-            />
-          ))}
         {onClose && (
           <IconButton
             variant="transparent"
@@ -209,9 +164,7 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
           />
         )}
       </div>
-      <div ref={bodyRef} className={styles.body}>
-        {children}
-      </div>
+      <div className={styles.body}>{children}</div>
       {footer && <div className={styles.footer}>{footer}</div>}
     </div>
   );
