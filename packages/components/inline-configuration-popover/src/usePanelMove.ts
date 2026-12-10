@@ -3,14 +3,19 @@ import React from 'react';
 export const MOVE_STEP = 16;
 
 const fit = (delta: number, before: number, after: number) =>
-  Math.min(Math.max(delta, -Math.max(before, 0)), Math.max(after, 0));
+  Math.max(Math.min(delta, after), -before);
 
 /**
- * Holds an {x, y} offset for a panel and keeps it inside the viewport. It
- * doesn't know about positioning: apply `style` to the element you pass in.
+ * Holds an {x, y} offset for a panel and keeps it inside the viewport. Each
+ * time `position` changes (pass `null` while unknown), a panel placed partly
+ * off-screen is moved back in.
+ * It doesn't know about positioning: apply `style` to the element you pass in.
  * The offset lives as long as the component that calls the hook.
  */
-export function usePanelMove(ref: React.RefObject<HTMLElement | null>) {
+export function usePanelMove(
+  ref: React.RefObject<HTMLElement | null>,
+  position: unknown = 'static',
+) {
   const [offset, setOffset] = React.useState({ x: 0, y: 0 });
   const drag = React.useRef<AbortController>(null);
 
@@ -25,6 +30,12 @@ export function usePanelMove(ref: React.RefObject<HTMLElement | null>) {
     },
     [ref],
   );
+
+  React.useEffect(() => {
+    if (position === null) return;
+    const frame = requestAnimationFrame(() => moveBy(0, 0));
+    return () => cancelAnimationFrame(frame);
+  }, [position, moveBy]);
 
   React.useEffect(() => () => drag.current?.abort(), []);
 

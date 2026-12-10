@@ -64,11 +64,15 @@ function OpenContent(
   }, [setDescriptionId, hasDescription, descriptionId]);
 
   const node = React.useRef<HTMLElement | null>(null);
+  const hasFocus = React.useRef(false);
   const opener = popover?.refs.domReference;
 
   React.useLayoutEffect(
     () => () => {
-      if (!node.current?.contains(document.activeElement)) return;
+      const active = document.activeElement;
+      const lostToBody =
+        hasFocus.current && (!active || active === document.body);
+      if (!lostToBody && !node.current?.contains(active)) return;
       const trigger = opener?.current as HTMLElement | null | undefined;
       const usable = trigger?.isConnected && !trigger.hasAttribute('disabled');
       (usable ? trigger : fallbackFocusRef?.current)?.focus();
@@ -87,6 +91,14 @@ function OpenContent(
       aria-labelledby={titleId}
       className={cx(styles.container, className)}
       testId={testId}
+      onFocus={() => {
+        hasFocus.current = true;
+      }}
+      onBlur={(event: React.FocusEvent<HTMLElement>) => {
+        const next = event.relatedTarget as Node | null;
+        if (next && !event.currentTarget.contains(next))
+          hasFocus.current = false;
+      }}
     >
       <InlineConfigurationPopoverPanel
         {...panelProps}

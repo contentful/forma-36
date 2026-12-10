@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     propTypes: [
       InlineConfigurationPopover['__docgenInfo'],
-      InlineConfigurationPopover.Trigger['__docgenInfo'],
+      InlineConfigurationPopover.TriggerButton['__docgenInfo'],
       InlineConfigurationPopover.Anchor['__docgenInfo'],
       InlineConfigurationPopover.Content['__docgenInfo'],
     ],

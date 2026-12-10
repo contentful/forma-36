@@ -15,6 +15,7 @@ import {
   type ExpandProps,
   type PropsWithHTMLElement,
 } from '@contentful/f36-core';
+import { usePopoverContext } from '@contentful/f36-popover';
 import { MOVE_STEP, usePanelMove } from '../usePanelMove';
 import { getInlineConfigurationPopoverPanelStyles } from './InlineConfigurationPopoverPanel.styles';
 
@@ -108,7 +109,13 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
   const bodyRef = React.useRef<HTMLDivElement>(null);
   const moveButtonRef = React.useRef<HTMLButtonElement>(null);
   const [isMoving, setIsMoving] = React.useState(false);
-  const { moveBy, dragProps, style } = usePanelMove(panelRef);
+  const popover = usePopoverContext();
+  const position = !popover
+    ? undefined
+    : popover.isPositioned
+      ? `${popover.x},${popover.y}`
+      : null;
+  const { moveBy, dragProps, style } = usePanelMove(panelRef, position);
 
   React.useEffect(() => {
     if (!focusOnMount) return;

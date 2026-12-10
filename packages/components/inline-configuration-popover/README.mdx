@@ -5,7 +5,7 @@ status: 'alpha'
 slug: /components/inline-configuration-popover/
 github: 'https://github.com/contentful/forma-36/tree/main/packages/components/inline-configuration-popover'
 storybook: 'https://f36-storybook.contentful.com/?path=/story/components-inlineconfigurationpopover--basic-draggable'
-typescript: ./src/InlineConfigurationPopover.tsx,./src/InlineConfigurationPopoverTrigger/InlineConfigurationPopoverTrigger.tsx,./src/InlineConfigurationPopoverAnchor/InlineConfigurationPopoverAnchor.tsx,./src/InlineConfigurationPopoverContent/InlineConfigurationPopoverContent.tsx,./src/InlineConfigurationPopoverPanel/InlineConfigurationPopoverPanel.tsx
+typescript: ./src/InlineConfigurationPopover.tsx,./src/InlineConfigurationPopoverTriggerButton/InlineConfigurationPopoverTriggerButton.tsx,./src/InlineConfigurationPopoverAnchor/InlineConfigurationPopoverAnchor.tsx,./src/InlineConfigurationPopoverContent/InlineConfigurationPopoverContent.tsx,./src/InlineConfigurationPopoverPanel/InlineConfigurationPopoverPanel.tsx
 ---
 
 InlineConfigurationPopover lets people edit the settings of one item, such as a row in a list, in a non-modal panel next to that item. Changes apply as people make them: there is no Save or Cancel. Use a [Modal](/components/modal) when changes need to be saved or confirmed, and never put destructive actions in it.
@@ -23,11 +23,22 @@ import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration
 ## Parts
 
 - `<InlineConfigurationPopover>` is controlled, like [Popover](/components/popover). It takes `isOpen` (default `false`), `onClose`, `placement` (default `left-start`), `offset` (default 8), `usePortal` (default `false`, see Accessibility) and `fallbackFocusRef`.
-- `<InlineConfigurationPopover.Trigger>` is a native `ToggleButton`. Its text is its accessible name. It doesn't open the popover by itself: toggle `isOpen` in its `onClick`.
+- `<InlineConfigurationPopover.TriggerButton>` is a transparent [`Popover.TriggerButton`](/components/popover) that looks active while the popover is open. Pass `title` for a text button, or `icon` and `aria-label` for an icon-only one. It doesn't open the popover by itself: toggle `isOpen` in its `onClick`.
 - `<InlineConfigurationPopover.Anchor>` (optional) wraps the element the panel lines up with, usually the row that contains the trigger.
 - `<InlineConfigurationPopover.Content>` is the dialog, rendered only while open. It takes the Panel props: `title`, `description`, `footer`, `isDraggable`, `labels` and the settings as children.
 - `InlineConfigurationPopoverPanel` is the same panel without positioning, for docked or inline use. Add `onClose` to show its Close button, and a `role` and name of your own.
 - `useInlineConfigurationPopover()` returns `{ isOpen, close }` for components inside the popover.
+
+The trigger takes a text label or an icon:
+
+```jsx static=true
+<InlineConfigurationPopover.TriggerButton title="Edit" onClick={toggle} />
+<InlineConfigurationPopover.TriggerButton
+  icon={<SettingsIcon />}
+  aria-label="Edit settings"
+  onClick={toggle}
+/>
+```
 
 ## Examples
 
@@ -53,9 +64,9 @@ The panel lines up with the whole row while the row's button is the trigger. Onl
 
 <PropsTable of="InlineConfigurationPopover" />
 
-### InlineConfigurationPopover.Trigger
+### InlineConfigurationPopover.TriggerButton
 
-<PropsTable of="InlineConfigurationPopoverTrigger" />
+<PropsTable of="InlineConfigurationPopoverTriggerButton" />
 
 ### InlineConfigurationPopover.Anchor
 
@@ -71,7 +82,7 @@ The panel lines up with the whole row while the row's button is the trigger. Onl
 
 ## Accessibility
 
-- **Trigger:** a native button with `aria-expanded` and `aria-controls` pointing at the dialog.
+- **Trigger:** a native button with `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls` pointing at the dialog.
 - **Dialog:** `role="dialog"`, named by the title. It isn't modal: no `aria-modal`, no inert, no focus trap.
 - **Dismissal:** only the trigger, the Close panel button and Escape close it. Clicking or tabbing outside doesn't, and neither does opening a nested Menu or Select. Escape goes to the innermost interaction first: a nested popup, then move mode, then the panel.
 - **Focus on open:** the first enabled setting, or the title. Tab order is Move panel, Close panel, then the settings.

@@ -44,9 +44,10 @@ function Example(props: {
         fallbackFocusRef={fallback ? fallbackRef : undefined}
       >
         {!removed && (
-          <InlineConfigurationPopover.Trigger onClick={() => setOpen(!open)}>
-            Edit
-          </InlineConfigurationPopover.Trigger>
+          <InlineConfigurationPopover.TriggerButton
+            title="Edit"
+            onClick={() => setOpen(!open)}
+          />
         )}
         <InlineConfigurationPopover.Content
           title="Blog post"
@@ -109,9 +110,7 @@ describe('InlineConfigurationPopover', () => {
   it('focuses the title when the body has nothing to focus', async () => {
     render(
       <InlineConfigurationPopover isOpen>
-        <InlineConfigurationPopover.Trigger>
-          Edit
-        </InlineConfigurationPopover.Trigger>
+        <InlineConfigurationPopover.TriggerButton title="Edit" />
         <InlineConfigurationPopover.Content title="Blog post">
           <p>Nothing to set</p>
         </InlineConfigurationPopover.Content>

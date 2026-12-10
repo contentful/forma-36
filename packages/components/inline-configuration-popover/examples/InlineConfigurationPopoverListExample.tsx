@@ -39,12 +39,11 @@ export default function InlineConfigurationPopoverListExample() {
               <Text>
                 {name}: {values[name] ?? 'not set'}
               </Text>
-              <InlineConfigurationPopover.Trigger
+              <InlineConfigurationPopover.TriggerButton
                 size="tiny"
+                title={`Edit ${name}`}
                 onClick={() => setOpenKey(openKey === name ? null : name)}
-              >
-                Edit {name}
-              </InlineConfigurationPopover.Trigger>
+              />
             </div>
           </InlineConfigurationPopover.Anchor>
           <InlineConfigurationPopover.Content title={name}>

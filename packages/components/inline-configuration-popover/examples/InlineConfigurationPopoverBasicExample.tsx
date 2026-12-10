@@ -18,9 +18,10 @@ export default function InlineConfigurationPopoverBasicExample() {
       onClose={() => setIsOpen(false)}
       placement="bottom-start"
     >
-      <InlineConfigurationPopover.Trigger onClick={() => setIsOpen(!isOpen)}>
-        Edit Related posts
-      </InlineConfigurationPopover.Trigger>
+      <InlineConfigurationPopover.TriggerButton
+        title="Edit Related posts"
+        onClick={() => setIsOpen(!isOpen)}
+      />
       <InlineConfigurationPopover.Content
         isDraggable
         title="Related posts"
