@@ -17,6 +17,8 @@ export default function InlineConfigurationPopoverBasicExample() {
     borderRadius: tokens.borderRadiusMedium,
   });
 
+  const containerStyles = css({ width: 700, maxWidth: '100%', minHeight: 320 });
+
   const tags = ['Travel', 'Food', 'Wellness', 'Culture'];
 
   const [isOpen, setIsOpen] = useState(false);
@@ -30,49 +32,53 @@ export default function InlineConfigurationPopoverBasicExample() {
   };
 
   return (
-    <InlineConfigurationPopover
-      isOpen={isOpen}
-      onClose={() => setIsOpen(false)}
-      placement="right-start"
-    >
-      <InlineConfigurationPopover.Anchor>
-        <div className={rowStyles}>
-          <Text>Tags: {selected.length ? selected.join(', ') : 'not set'}</Text>
-          <InlineConfigurationPopover.TriggerButton
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            Edit Tags
-          </InlineConfigurationPopover.TriggerButton>
-        </div>
-      </InlineConfigurationPopover.Anchor>
-      <InlineConfigurationPopover.Content
-        isDraggable
-        title="Tags"
-        description="Reference, optional"
-        footer={
-          <Button
-            size="small"
-            variant="transparent"
-            startIcon={<ArrowCounterClockwiseIcon />}
-            onClick={() => setSelected([])}
-          >
-            Reset
-          </Button>
-        }
+    <div className={containerStyles}>
+      <InlineConfigurationPopover
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        placement="right-start"
       >
-        <Multiselect currentSelection={selected}>
-          {tags.map((tag) => (
-            <Multiselect.Option
-              key={tag}
-              itemId={`tag-${tag}`}
-              value={tag}
-              label={tag}
-              onSelectItem={toggle}
-              isChecked={selected.includes(tag)}
-            />
-          ))}
-        </Multiselect>
-      </InlineConfigurationPopover.Content>
-    </InlineConfigurationPopover>
+        <InlineConfigurationPopover.Anchor>
+          <div className={rowStyles}>
+            <Text>
+              Tags: {selected.length ? selected.join(', ') : 'not set'}
+            </Text>
+            <InlineConfigurationPopover.TriggerButton
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              Edit Tags
+            </InlineConfigurationPopover.TriggerButton>
+          </div>
+        </InlineConfigurationPopover.Anchor>
+        <InlineConfigurationPopover.Content
+          isDraggable
+          title="Tags"
+          description="Reference, optional"
+          footer={
+            <Button
+              size="small"
+              variant="transparent"
+              startIcon={<ArrowCounterClockwiseIcon />}
+              onClick={() => setSelected([])}
+            >
+              Reset
+            </Button>
+          }
+        >
+          <Multiselect currentSelection={selected}>
+            {tags.map((tag) => (
+              <Multiselect.Option
+                key={tag}
+                itemId={`tag-${tag}`}
+                value={tag}
+                label={tag}
+                onSelectItem={toggle}
+                isChecked={selected.includes(tag)}
+              />
+            ))}
+          </Multiselect>
+        </InlineConfigurationPopover.Content>
+      </InlineConfigurationPopover>
+    </div>
   );
 }
