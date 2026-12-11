@@ -5,20 +5,20 @@ import { Button, Multiselect, Text } from '@contentful/f36-components';
 import { ArrowCounterClockwiseIcon } from '@contentful/f36-icons';
 import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration-popover';
 
-const rowStyles = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  gap: tokens.spacingXs,
-  width: 320,
-  padding: tokens.spacingS,
-  border: `1px solid ${tokens.colorElementMid}`,
-  borderRadius: tokens.borderRadiusMedium,
-});
-
-const tags = ['Travel', 'Food', 'Wellness', 'Culture'];
-
 export default function InlineConfigurationPopoverBasicExample() {
+  const rowStyles = css({
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: tokens.spacingXs,
+    width: 320,
+    padding: tokens.spacingS,
+    border: `1px solid ${tokens.colorElementMid}`,
+    borderRadius: tokens.borderRadiusMedium,
+  });
+
+  const tags = ['Travel', 'Food', 'Wellness', 'Culture'];
+
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState([]);
 
