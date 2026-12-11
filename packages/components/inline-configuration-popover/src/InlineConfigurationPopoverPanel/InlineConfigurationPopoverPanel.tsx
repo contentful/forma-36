@@ -1,7 +1,8 @@
 import React from 'react';
 import { cx } from '@emotion/css';
 import { IconButton } from '@contentful/f36-button';
-import { DotsSixVerticalIcon, XIcon } from '@contentful/f36-icons';
+import { DragHandle } from '@contentful/f36-drag-handle';
+import { XIcon } from '@contentful/f36-icons';
 import {
   useId,
   type CommonProps,
@@ -134,15 +135,13 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
         {...(isDraggable ? dragProps : {})}
       >
         {isDraggable && (
-          <button
-            type="button"
-            className={styles.handle}
-            aria-label={labels.move}
+          <DragHandle
+            as="button"
+            variant="transparent"
+            label={labels.move}
             data-drag-handle
             onKeyDown={handleArrowKey}
-          >
-            <DotsSixVerticalIcon size="small" />
-          </button>
+          />
         )}
         <div className={styles.titleBar}>
           <h2 id={titleId} className={styles.title}>

@@ -23,7 +23,7 @@ import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration
 ## Parts
 
 - `<InlineConfigurationPopover>` is controlled, like [Popover](/components/popover). It takes `isOpen` (default `false`), `onClose`, `placement` (default `left-start`), `offset` (default 8), `usePortal` (default `false`, see Accessibility) and `fallbackFocusRef`.
-- `<InlineConfigurationPopover.TriggerButton>` is a transparent [`Popover.TriggerButton`](/components/popover) that looks active while the popover is open. Pass `title` for a text button, or `icon` and `aria-label` for an icon-only one. It doesn't open the popover by itself: toggle `isOpen` in its `onClick`.
+- `<InlineConfigurationPopover.TriggerButton>` is a transparent [ToggleButton](/components/toggle-button) that is active while the popover is open. Pass children for a text button, or `icon` and `aria-label` for an icon-only one. It doesn't open the popover by itself: toggle `isOpen` in its `onClick`.
 - `<InlineConfigurationPopover.Anchor>` (optional) wraps the element the panel lines up with, usually the row that contains the trigger.
 - `<InlineConfigurationPopover.Content>` is the dialog, rendered only while open. It takes the Panel props: `title`, `description`, `footer`, `isDraggable`, `labels` and the settings as children.
 - `InlineConfigurationPopoverPanel` is the same panel without positioning, for docked or inline use. Add `onClose` to show its Close button, and a `role` and name of your own.
@@ -32,7 +32,7 @@ import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration
 The trigger takes a text label or an icon:
 
 ```jsx static=true
-<InlineConfigurationPopover.TriggerButton title="Edit" onClick={toggle} />
+<InlineConfigurationPopover.TriggerButton onClick={toggle}>Edit</InlineConfigurationPopover.TriggerButton>
 <InlineConfigurationPopover.TriggerButton
   icon={<SettingsIcon />}
   aria-label="Edit settings"

@@ -9,6 +9,7 @@
   "dependencies": {
     "@contentful/f36-button": "^6.29.0",
     "@contentful/f36-core": "^6.29.0",
+    "@contentful/f36-drag-handle": "^6.29.0",
     "@contentful/f36-icons": "^6.29.0",
     "@contentful/f36-popover": "^6.29.0",
     "@contentful/f36-tokens": "^6.3.0",

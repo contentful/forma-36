@@ -45,9 +45,10 @@ function Example(props: {
       >
         {!removed && (
           <InlineConfigurationPopover.TriggerButton
-            title="Edit"
             onClick={() => setOpen(!open)}
-          />
+          >
+            Edit
+          </InlineConfigurationPopover.TriggerButton>
         )}
         <InlineConfigurationPopover.Content
           title="Blog post"

@@ -27,16 +27,6 @@ export const getInlineConfigurationPopoverPanelStyles = () => ({
     flex: 1,
     minWidth: 0,
   }),
-  handle: css({
-    display: 'flex',
-    padding: 0,
-    border: 'none',
-    borderRadius: tokens.borderRadiusSmall,
-    background: 'none',
-    color: tokens.gray600,
-    cursor: 'grab',
-    '&:focus-visible': { outline: 'none', boxShadow: tokens.glowPrimary },
-  }),
   draggable: css({ cursor: 'grab', touchAction: 'none' }),
   title: css({
     margin: 0,

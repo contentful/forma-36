@@ -907,6 +907,9 @@ importers:
       '@contentful/f36-core':
         specifier: ^6.29.0
         version: link:../../core
+      '@contentful/f36-drag-handle':
+        specifier: ^6.29.0
+        version: link:../drag-handle
       '@contentful/f36-icons':
         specifier: ^6.29.0
         version: link:../icons

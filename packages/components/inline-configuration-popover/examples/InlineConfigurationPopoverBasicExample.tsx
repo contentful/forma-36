@@ -39,9 +39,10 @@ export default function InlineConfigurationPopoverBasicExample() {
         <div className={rowStyles}>
           <Text>Tags: {selected.length ? selected.join(', ') : 'not set'}</Text>
           <InlineConfigurationPopover.TriggerButton
-            title="Edit Tags"
             onClick={() => setIsOpen(!isOpen)}
-          />
+          >
+            Edit Tags
+          </InlineConfigurationPopover.TriggerButton>
         </div>
       </InlineConfigurationPopover.Anchor>
       <InlineConfigurationPopover.Content
