@@ -275,6 +275,7 @@ export * from './vendor/phosphor/ThumbsDownIcon.js';
 export * from './vendor/phosphor/ThumbsUpIcon.js';
 export * from './vendor/phosphor/ToggleLeftIcon.js';
 export * from './vendor/phosphor/TrafficCone.js';
+export * from './vendor/phosphor/TrafficSignIcon.js';
 export * from './vendor/phosphor/TranslateIcon.js';
 export * from './vendor/phosphor/TrashSimpleIcon.js';
 export * from './vendor/phosphor/TrayArrowDownIcon.js';
