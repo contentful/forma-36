@@ -12,9 +12,10 @@ import type { InlineConfigurationPopoverContentProps } from '.';
 function Example(props: {
   content?: Partial<InlineConfigurationPopoverContentProps>;
   fallback?: boolean;
+  closeOnBlur?: boolean;
   withField?: boolean;
 }) {
-  const { content, fallback, withField = true } = props;
+  const { content, fallback, closeOnBlur, withField = true } = props;
   const [open, setOpen] = useState(false);
   const [removed, setRemoved] = useState(false);
   const [nested, setNested] = useState(false);
@@ -34,6 +35,7 @@ function Example(props: {
         isOpen={open}
         onClose={() => setOpen(false)}
         fallbackFocusRef={fallback ? fallbackRef : undefined}
+        closeOnBlur={closeOnBlur}
       >
         {!removed && (
           <InlineConfigurationPopover.TriggerButton
@@ -45,7 +47,6 @@ function Example(props: {
         <InlineConfigurationPopover.Content
           title="Blog post"
           description="Reference, required"
-          isDraggable
           {...content}
         >
           {withField && <input aria-label="Value" />}
@@ -137,11 +138,31 @@ describe('InlineConfigurationPopover', () => {
     expect(screen.getByLabelText('Value')).toHaveFocus();
   });
 
-  it('stays open on an outside click and when tabbing out and back', async () => {
+  it('closes on a click outside, but not on the trigger or a nested popup', async () => {
     const { user } = await renderOpen();
 
-    await user.click(screen.getByRole('button', { name: 'Remove opener' }));
+    await user.click(screen.getByRole('button', { name: 'Nested' }));
+    await user.click(screen.getByRole('button', { name: 'Inside nested' }));
+    expect(
+      screen.getByTestId('cf-ui-inline-configuration-popover-content'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Fallback' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Fallback' })).toHaveFocus();
+
+    await user.click(edit());
     expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('stays open on an outside click with closeOnBlur={false}', async () => {
+    const { user } = await renderOpen({ closeOnBlur: false });
+    await user.click(screen.getByRole('button', { name: 'Fallback' }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('stays open when tabbing out and back', async () => {
+    const { user } = await renderOpen();
 
     screen.getByLabelText('Value').focus();
     await user.tab({ shift: true });
@@ -180,7 +201,7 @@ describe('InlineConfigurationPopover', () => {
   it('falls back to fallbackFocusRef when the trigger is gone', async () => {
     const { user } = await renderOpen({ fallback: true });
 
-    await user.click(screen.getByRole('button', { name: 'Remove opener' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Remove opener' }));
     screen.getByLabelText('Value').focus();
     await user.keyboard('{Escape}');
 
@@ -231,7 +252,28 @@ describe('InlineConfigurationPopover', () => {
     });
   });
 
-  it('has no move controls unless isDraggable', async () => {
+  it('is draggable by default', async () => {
+    await renderOpen();
+    expect(
+      screen.getByRole('button', { name: 'Move panel' }),
+    ).toBeInTheDocument();
+  });
+
+  it('renders the title bar slot between title and description, outside the name', async () => {
+    await renderOpen({
+      content: { titleBarContent: <Badge>In path</Badge> },
+    });
+    const dialog = screen.getByRole('dialog');
+    const order = [
+      ...dialog.querySelectorAll(
+        'h2, [data-test-id="cf-ui-badge"], [id^="inline-configuration-popover-description"]',
+      ),
+    ].map((el) => (el.tagName === 'H2' ? 'title' : el.textContent));
+    expect(order).toEqual(['title', 'In path', 'Reference, required']);
+    expect(dialog).toHaveAccessibleName('Blog post');
+  });
+
+  it('has no move controls with isDraggable={false}', async () => {
     await renderOpen({ content: { isDraggable: false } });
     expect(screen.queryByRole('button', { name: 'Move panel' })).toBeNull();
   });

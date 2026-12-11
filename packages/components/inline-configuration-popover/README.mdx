@@ -25,7 +25,7 @@ import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration
 - `<InlineConfigurationPopover>` is controlled, like [Popover](/components/popover). It takes `isOpen` (default `false`), `onClose`, `placement` (default `left-start`), `offset` (default 8), `usePortal` (default `false`, see Accessibility) and `fallbackFocusRef`.
 - `<InlineConfigurationPopover.TriggerButton>` is a transparent [ToggleButton](/components/toggle-button) that is active while the popover is open. Pass children for a text button, or `icon` and `aria-label` for an icon-only one. It doesn't open the popover by itself: toggle `isOpen` in its `onClick`.
 - `<InlineConfigurationPopover.Anchor>` (optional) wraps the element the panel lines up with, usually the row that contains the trigger.
-- `<InlineConfigurationPopover.Content>` is the dialog, rendered only while open. It draws the surface (background, radius, shadow), sets the 360px width and 70vh maximum height, and moves as a whole. It takes the Panel props `title`, `description`, `footer`, `isDraggable`, `labels` and the settings as children.
+- `<InlineConfigurationPopover.Content>` is the dialog, rendered only while open. It draws the surface (background, radius, shadow), sets the 360px width and 70vh maximum height, and moves as a whole. It takes the Panel props `title`, `description`, `titleBarContent`, `footer`, `isDraggable` (default `true`), `labels` and the settings as children.
 - `InlineConfigurationPopoverPanel` is the same panel without positioning, width or movement, for docked or inline use. It draws its own surface unless `withSurface` is `false`. Add `onClose` to show its Close button, and a `role` and name of your own. `dragProps` and `moveBy` (from `usePanelMove`) make `isDraggable` move something.
 - `usePanelMove(ref, position)` holds the drag offset of an element and keeps it inside the viewport.
 
@@ -42,7 +42,7 @@ The trigger takes a text label or an icon:
 
 ## Examples
 
-The panel lines up with the whole row while the row's button is the trigger. `title` and `description` sit on one line and wrap when there isn't room. Both take text or an inline component, such as a [Badge](/components/badge); the title also names the dialog. Put any settings in `Content`. With `isDraggable`, a drag handle appears before the title: drag the header, or focus the handle and use the arrow keys (Shift for bigger steps). The `footer` holds secondary actions such as Reset.
+The panel lines up with the whole row while the row's button is the trigger. `title` and `description` sit on one line and wrap when there isn't room. Both take text or an inline component; the title also names the dialog. `titleBarContent` is a slot between them for inline content such as a [Badge](/components/badge), and isn't part of the name. Put any settings in `Content`. It's draggable by default (turn it off with `isDraggable={false}`): a drag handle appears before the title: drag the header, or focus the handle and use the arrow keys (Shift for bigger steps). The `footer` holds secondary actions such as Reset; with two actions, the first sits left and the last sits right.
 
 ```jsx file=examples/InlineConfigurationPopoverBasicExample.tsx
 
@@ -74,7 +74,7 @@ The panel lines up with the whole row while the row's button is the trigger. `ti
 
 - **Trigger:** a native button with `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls` pointing at the dialog.
 - **Dialog:** `role="dialog"`, named by the title. It isn't modal: no `aria-modal`, no inert, no focus trap.
-- **Dismissal:** only the trigger, the Close panel button and Escape close it. Clicking or tabbing outside doesn't, and neither does opening a nested Menu or Select. Escape goes to the innermost interaction first: a nested popup, then move mode, then the panel.
+- **Dismissal:** the trigger, the Close panel button, Escape and a click outside close it (turn the click off with `closeOnBlur={false}`). Clicks inside nested Menus, Selects and other popups don't count as outside, and tabbing out doesn't close it. Escape goes to the innermost interaction first: a nested popup, then the panel.
 - **Focus on open:** the dialog itself, so screen readers announce its title and description. Tab then goes top to bottom: Move panel, Close panel, the settings, the footer.
 - **Focus on close:** closing from inside returns focus to the trigger, or to `fallbackFocusRef` if the trigger is gone or disabled. A close while focus is elsewhere leaves focus alone.
 - **Moving:** with the drag handle focused, the arrow keys move the dialog by 16px (64px with Shift) within the viewport. Focus stays on the handle. Moving is optional: every setting works without it, and the dialog always opens on-screen.

@@ -39,6 +39,11 @@ export type InlineConfigurationPopoverPanelProps = PropsWithHTMLElement<
      * below the title when there isn't room. Text or any inline component
      */
     description?: React.ReactNode;
+    /**
+     * Slot for inline content between the title and the description, such as
+     * a Badge. It isn't part of the dialog's name
+     */
+    titleBarContent?: React.ReactNode;
     /** Secondary actions such as Reset. Don't add Save or Cancel */
     footer?: React.ReactNode;
     /** The settings. They scroll when the panel reaches its maximum height */
@@ -91,6 +96,7 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
   const {
     title,
     description,
+    titleBarContent,
     footer,
     children,
     isDraggable = false,
@@ -161,7 +167,7 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
         )}
         <Flex
           className={styles.titleBar}
-          alignItems="center"
+          alignItems="baseline"
           flexWrap="wrap"
           gap={`${tokens.spacing2Xs} ${tokens.spacingXs}`}
         >
@@ -175,6 +181,7 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
           >
             {title}
           </Subheading>
+          {titleBarContent}
           {description && (
             <Caption id={descriptionId} as="div" fontColor="gray500">
               {description}
@@ -203,8 +210,7 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
         <Flex
           gap="spacingXs"
           padding="spacingXs"
-          paddingLeft="spacingS"
-          paddingRight="spacingS"
+          justifyContent="space-between"
           className={styles.footer}
         >
           {footer}

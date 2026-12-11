@@ -7,7 +7,7 @@ const DEFAULT_OFFSET = 8;
 
 export interface InlineConfigurationPopoverProps extends Pick<
   PopoverProps,
-  'isOpen' | 'onClose' | 'placement' | 'offset' | 'usePortal'
+  'isOpen' | 'onClose' | 'placement' | 'offset' | 'usePortal' | 'closeOnBlur'
 > {
   children: React.ReactNode;
 
@@ -34,14 +34,15 @@ export function InlineConfigurationPopover(
     isOpen = false,
     onClose,
     fallbackFocusRef,
+    closeOnBlur = true,
     placement = 'left-start',
     offset = DEFAULT_OFFSET,
     usePortal = false,
   } = props;
 
   const context = React.useMemo(
-    () => ({ onClose, fallbackFocusRef }),
-    [onClose, fallbackFocusRef],
+    () => ({ onClose, fallbackFocusRef, closeOnBlur }),
+    [onClose, fallbackFocusRef, closeOnBlur],
   );
 
   return (

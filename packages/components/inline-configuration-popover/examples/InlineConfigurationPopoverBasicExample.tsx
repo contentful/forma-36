@@ -51,7 +51,6 @@ export default function InlineConfigurationPopoverBasicExample() {
           </div>
         </InlineConfigurationPopover.Anchor>
         <InlineConfigurationPopover.Content
-          isDraggable
           title="Tags"
           description="Reference, optional"
           footer={

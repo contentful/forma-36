@@ -3,6 +3,7 @@ import React from 'react';
 export interface InlineConfigurationPopoverContextType {
   onClose?: () => void;
   fallbackFocusRef?: React.RefObject<HTMLElement | null>;
+  closeOnBlur?: boolean;
 }
 
 export const InlineConfigurationPopoverContext =
