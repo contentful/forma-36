@@ -75,6 +75,7 @@
     "@contentful/f36-forms": "workspace:*",
     "@contentful/f36-icon": "workspace:*",
     "@contentful/f36-icons": "workspace:*",
+    "@contentful/f36-inline-configuration-popover": "workspace:*",
     "@contentful/f36-list": "workspace:*",
     "@contentful/f36-menu": "workspace:*",
     "@contentful/f36-navbar": "workspace:*",

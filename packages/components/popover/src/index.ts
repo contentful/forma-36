@@ -6,3 +6,4 @@ export { PopoverTriggerButton } from './PopoverButton/PopoverTriggerButton';
 export type { PopoverTriggerButtonProps } from './PopoverButton/PopoverTriggerButton';
 export { PopoverContent } from './PopoverContent/PopoverContent';
 export type { PopoverContentProps } from './PopoverContent/PopoverContent';
+export { usePopoverContext } from './PopoverContext';

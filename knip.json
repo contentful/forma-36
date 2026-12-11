@@ -24,6 +24,7 @@
   "ignoreDependencies": [
     "@changesets/cli",
     "@contentful/browserslist-config",
+    "@contentful/f36-inline-configuration-popover",
     "@contentful/f36-navbar",
     "@contentful/f36-pill-next",
     "@floating-ui/react-dom",

@@ -1,0 +1,82 @@
+---
+title: 'InlineConfigurationPopover'
+type: 'component'
+status: 'alpha'
+slug: /components/inline-configuration-popover/
+github: 'https://github.com/contentful/forma-36/tree/main/packages/components/inline-configuration-popover'
+storybook: 'https://f36-storybook.contentful.com/?path=/story/components-inlineconfigurationpopover--basic-draggable'
+typescript: ./src/InlineConfigurationPopover.tsx,./src/InlineConfigurationPopoverTriggerButton/InlineConfigurationPopoverTriggerButton.tsx,./src/InlineConfigurationPopoverAnchor/InlineConfigurationPopoverAnchor.tsx,./src/InlineConfigurationPopoverContent/InlineConfigurationPopoverContent.tsx,./src/InlineConfigurationPopoverPanel/InlineConfigurationPopoverPanel.tsx
+---
+
+InlineConfigurationPopover lets people edit the settings of one item, such as a row in a list, in a non-modal panel next to that item. Changes apply as people make them: there is no Save or Cancel. Use a [Modal](/components/modal) when changes need to be saved or confirmed, and never put destructive actions in it.
+
+It's built from three layers: a **Panel** (title bar, scrollable body, optional footer), [Popover](/components/popover) for positioning and the surface, and the `usePanelMove` hook for moving the dialog.
+
+## Import
+
+InlineConfigurationPopover is in alpha. It isn't part of `@contentful/f36-components` yet: import it from its own package.
+
+```jsx static=true
+import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration-popover';
+```
+
+## Parts
+
+- `<InlineConfigurationPopover>` is controlled, like [Popover](/components/popover). It takes `isOpen` (default `false`), `onClose`, `placement` (default `left-start`), `offset` (default 8), `usePortal` (default `false`, see Accessibility) and `fallbackFocusRef`.
+- `<InlineConfigurationPopover.TriggerButton>` is a transparent [ToggleButton](/components/toggle-button) that is active while the popover is open. Pass children for a text button, or `icon` and `aria-label` for an icon-only one. It doesn't open the popover by itself: toggle `isOpen` in its `onClick`.
+- `<InlineConfigurationPopover.Anchor>` (optional) wraps the element the panel lines up with, usually the row that contains the trigger.
+- `<InlineConfigurationPopover.Content>` is the dialog, rendered only while open. It draws the surface (background, radius, shadow), sets the 360px width and 70vh maximum height, and moves as a whole. It takes the Panel props `title`, `description`, `titleBarContent`, `footer`, `isDraggable` (default `true`), `labels` and the settings as children.
+- `InlineConfigurationPopoverPanel` is the same panel without positioning, width or movement, for docked or inline use. It draws its own surface unless `withSurface` is `false`. Add `onClose` to show its Close button, and a `role` and name of your own. `dragProps` and `moveBy` (from `usePanelMove`) make `isDraggable` move something.
+- `usePanelMove(ref, position)` holds the drag offset of an element and keeps it inside the viewport.
+
+The trigger takes a text label or an icon:
+
+```jsx static=true
+<InlineConfigurationPopover.TriggerButton onClick={toggle}>Edit</InlineConfigurationPopover.TriggerButton>
+<InlineConfigurationPopover.TriggerButton
+  icon={<SettingsIcon />}
+  aria-label="Edit settings"
+  onClick={toggle}
+/>
+```
+
+## Examples
+
+The panel lines up with the whole row while the row's button is the trigger. `title` and `description` sit on one line and wrap when there isn't room. Both take text or an inline component; the title also names the dialog. `titleBarContent` is a slot between them for inline content such as a [Badge](/components/badge), and isn't part of the name. Put any settings in `Content`. It's draggable by default (turn it off with `isDraggable={false}`): a drag handle appears before the title: drag the header, or focus the handle and use the arrow keys (Shift for bigger steps). The `footer` holds secondary actions such as Reset; with two actions, the first sits left and the last sits right.
+
+```jsx file=examples/InlineConfigurationPopoverBasicExample.tsx
+
+```
+
+## Props (API reference)
+
+### InlineConfigurationPopover
+
+<PropsTable of="InlineConfigurationPopover" />
+
+### InlineConfigurationPopover.TriggerButton
+
+<PropsTable of="InlineConfigurationPopoverTriggerButton" />
+
+### InlineConfigurationPopover.Anchor
+
+<PropsTable of="InlineConfigurationPopoverAnchor" />
+
+### InlineConfigurationPopover.Content
+
+<PropsTable of="InlineConfigurationPopoverContent" />
+
+### InlineConfigurationPopoverPanel
+
+<PropsTable of="InlineConfigurationPopoverPanel" />
+
+## Accessibility
+
+- **Trigger:** a native button with `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls` pointing at the dialog.
+- **Dialog:** `role="dialog"`, named by the title. It isn't modal: no `aria-modal`, no inert, no focus trap.
+- **Dismissal:** the trigger, the Close panel button, Escape and a click outside close it (turn the click off with `closeOnBlur={false}`). Clicks inside nested Menus, Selects and other popups don't count as outside, and tabbing out doesn't close it. Escape goes to the innermost interaction first: a nested popup, then the panel.
+- **Focus on open:** the dialog itself, so screen readers announce its title and description. Tab then goes top to bottom: Move panel, Close panel, the settings, the footer.
+- **Focus on close:** closing from inside returns focus to the trigger, or to `fallbackFocusRef` if the trigger is gone or disabled. A close while focus is elsewhere leaves focus alone.
+- **Moving:** with the drag handle focused, the arrow keys move the dialog by 16px (64px with Shift) within the viewport. Focus stays on the handle. Moving is optional: every setting works without it, and the dialog always opens on-screen.
+- **Labels:** default names are "Close panel" and "Move panel", overridable with `labels`. They never include the title.
+- **Portal:** the panel renders next to the trigger by default so it follows the trigger in tab order. A portalled panel is last in the tab order. Set `usePortal` only if an ancestor clips overflow.
