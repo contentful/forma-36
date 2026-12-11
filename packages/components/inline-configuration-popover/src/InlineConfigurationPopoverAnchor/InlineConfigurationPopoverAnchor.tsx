@@ -1,4 +1,5 @@
 import React from 'react';
+import { mergeRefs } from '@contentful/f36-core';
 import { usePopoverContext } from '@contentful/f36-popover';
 
 export interface InlineConfigurationPopoverAnchorProps {
@@ -7,11 +8,6 @@ export interface InlineConfigurationPopoverAnchorProps {
    * trigger. The popover lines up with it instead of the trigger.
    */
   children: React.ReactElement;
-}
-
-function assignRef<T>(ref: React.Ref<T> | undefined, node: T | null) {
-  if (typeof ref === 'function') ref(node);
-  else if (ref) (ref as React.MutableRefObject<T | null>).current = node;
 }
 
 /**
@@ -26,12 +22,8 @@ export const InlineConfigurationPopoverAnchor = React.forwardRef<
   const childRef = (children as unknown as { ref?: React.Ref<HTMLElement> })
     .ref;
 
-  const ref = React.useCallback(
-    (node: HTMLElement | null) => {
-      setPositionReference?.(node);
-      assignRef(propRef, node);
-      assignRef(childRef, node);
-    },
+  const ref = React.useMemo(
+    () => mergeRefs(setPositionReference, propRef, childRef),
     [setPositionReference, propRef, childRef],
   );
 

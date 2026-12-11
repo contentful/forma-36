@@ -5,17 +5,8 @@ import userEvent from '@testing-library/user-event';
 import { Popover } from '@contentful/f36-popover';
 import { expectNoA11yViolations } from '@/scripts/test/expectNoA11yViolations';
 
-import { InlineConfigurationPopover, useInlineConfigurationPopover } from '.';
+import { InlineConfigurationPopover } from '.';
 import type { InlineConfigurationPopoverContentProps } from '.';
-
-function CloseFromInside() {
-  const { close } = useInlineConfigurationPopover();
-  return (
-    <button type="button" onClick={close}>
-      Reset and close
-    </button>
-  );
-}
 
 function Example(props: {
   content?: Partial<InlineConfigurationPopoverContentProps>;
@@ -67,7 +58,6 @@ function Example(props: {
               <button type="button">Inside nested</button>
             </Popover.Content>
           </Popover>
-          <CloseFromInside />
         </InlineConfigurationPopover.Content>
       </InlineConfigurationPopover>
     </>
@@ -179,14 +169,9 @@ describe('InlineConfigurationPopover', () => {
     expect(screen.getByRole('button', { name: 'Fallback' })).toHaveFocus();
   });
 
-  it('returns focus for a close from inside, but not a close from outside', async () => {
+  it('does not move focus when closed from outside', async () => {
     const { user } = await renderOpen();
-    await user.click(screen.getByRole('button', { name: 'Reset and close' }));
-    expect(edit()).toHaveFocus();
-
-    await user.click(edit());
-    const outside = screen.getByRole('button', { name: 'Fallback' });
-    outside.focus();
+    screen.getByRole('button', { name: 'Fallback' }).focus();
     await user.click(screen.getByRole('button', { name: 'Outside' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Outside' })).toHaveFocus();
@@ -194,7 +179,7 @@ describe('InlineConfigurationPopover', () => {
 
   it('moves with the arrow keys on the drag handle and keeps focus on it', async () => {
     const { user, dialog } = await renderOpen();
-    const panel = dialog.firstElementChild as HTMLElement;
+    const panel = dialog;
     const handle = screen.getByRole('button', { name: 'Move panel' });
 
     handle.focus();
@@ -207,7 +192,7 @@ describe('InlineConfigurationPopover', () => {
 
   it('drags from the title bar, not from a button, and resets on close', async () => {
     const { user, dialog } = await renderOpen();
-    const panel = dialog.firstElementChild as HTMLElement;
+    const panel = dialog;
     const drag = (target: Element) => {
       fireEvent.pointerDown(target, { button: 0, clientX: 10, clientY: 10 });
       fireEvent.pointerMove(document, { clientX: 30, clientY: 25 });
@@ -223,7 +208,7 @@ describe('InlineConfigurationPopover', () => {
 
     await user.keyboard('{Escape}');
     await user.click(edit());
-    expect(screen.getByRole('dialog').firstElementChild).toHaveStyle({
+    expect(screen.getByRole('dialog')).toHaveStyle({
       translate: '0px 0px',
     });
   });

@@ -40,8 +40,8 @@ export function InlineConfigurationPopover(
   } = props;
 
   const context = React.useMemo(
-    () => ({ isOpen, onClose, fallbackFocusRef }),
-    [isOpen, onClose, fallbackFocusRef],
+    () => ({ onClose, fallbackFocusRef }),
+    [onClose, fallbackFocusRef],
   );
 
   return (

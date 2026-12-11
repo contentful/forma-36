@@ -1,17 +1,23 @@
 import React from 'react';
-import { cx } from '@emotion/css';
+import { css, cx } from '@emotion/css';
 import { Popover, usePopoverContext } from '@contentful/f36-popover';
-import { useId, type ExpandProps } from '@contentful/f36-core';
+import { mergeRefs, useId, type ExpandProps } from '@contentful/f36-core';
 import { useInlineConfigurationPopoverContext } from '../InlineConfigurationPopoverContext';
 import {
   InlineConfigurationPopoverPanel,
   type InlineConfigurationPopoverPanelProps,
 } from '../InlineConfigurationPopoverPanel/InlineConfigurationPopoverPanel';
+import { usePanelMove } from '../usePanelMove';
 import { getInlineConfigurationPopoverContentStyles } from './InlineConfigurationPopoverContent.styles';
 
 export type InlineConfigurationPopoverContentProps = Omit<
   InlineConfigurationPopoverPanelProps,
-  'onClose' | 'titleId' | 'descriptionId'
+  | 'onClose'
+  | 'titleId'
+  | 'descriptionId'
+  | 'dragProps'
+  | 'moveBy'
+  | 'withSurface'
 >;
 
 /**
@@ -25,9 +31,8 @@ export const InlineConfigurationPopoverContent = React.forwardRef<
   HTMLElement,
   ExpandProps<InlineConfigurationPopoverContentProps>
 >(function InlineConfigurationPopoverContent(props, ref) {
-  const { isOpen } = useInlineConfigurationPopoverContext(
-    'InlineConfigurationPopover.Content',
-  );
+  useInlineConfigurationPopoverContext('InlineConfigurationPopover.Content');
+  const isOpen = usePopoverContext()?.isOpen;
   return isOpen ? <OpenContent {...props} propRef={ref} /> : null;
 });
 
@@ -64,6 +69,13 @@ function OpenContent(
   }, [setDescriptionId, hasDescription, descriptionId]);
 
   const node = React.useRef<HTMLElement | null>(null);
+  const ref = React.useMemo(() => mergeRefs(node, propRef), [propRef]);
+  const position = !popover
+    ? undefined
+    : popover.isPositioned
+      ? `${popover.x},${popover.y}`
+      : null;
+  const { moveBy, dragProps, style } = usePanelMove(node, position);
   const hasFocus = React.useRef(false);
 
   React.useEffect(() => {
@@ -97,14 +109,10 @@ function OpenContent(
 
   return (
     <Popover.Content
-      ref={(element) => {
-        if (element) node.current = element;
-        if (typeof propRef === 'function') propRef(element);
-        else if (propRef) propRef.current = element;
-      }}
+      ref={ref}
       id={popover?.context.floatingId}
       aria-labelledby={titleId}
-      className={cx(styles.container, className)}
+      className={cx(styles.container, css(style), className)}
       testId={testId}
       onFocus={() => {
         hasFocus.current = true;
@@ -120,6 +128,9 @@ function OpenContent(
         titleId={titleId}
         descriptionId={hasDescription ? descriptionId : undefined}
         onClose={onClose}
+        dragProps={dragProps}
+        moveBy={moveBy}
+        withSurface={false}
       />
     </Popover.Content>
   );

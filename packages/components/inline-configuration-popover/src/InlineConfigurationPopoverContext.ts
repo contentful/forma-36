@@ -1,7 +1,6 @@
 import React from 'react';
 
 export interface InlineConfigurationPopoverContextType {
-  isOpen: boolean;
   onClose?: () => void;
   fallbackFocusRef?: React.RefObject<HTMLElement | null>;
 }
@@ -17,15 +16,4 @@ export function useInlineConfigurationPopoverContext(componentName: string) {
     );
   }
   return context;
-}
-
-/**
- * Gives components rendered inside `InlineConfigurationPopover` its open
- * state and a `close` function, which calls the root's `onClose`.
- */
-export function useInlineConfigurationPopover() {
-  const { isOpen, onClose } = useInlineConfigurationPopoverContext(
-    'useInlineConfigurationPopover',
-  );
-  return { isOpen, close: () => onClose?.() };
 }

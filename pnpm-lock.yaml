@@ -919,6 +919,9 @@ importers:
       '@contentful/f36-tokens':
         specifier: ^6.3.0
         version: link:../../forma-36-tokens
+      '@contentful/f36-typography':
+        specifier: ^6.29.0
+        version: link:../typography
       '@emotion/css':
         specifier: ^11.13.5
         version: 11.13.5(supports-color@8.1.1)

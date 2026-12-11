@@ -1,8 +1,7 @@
 import React from 'react';
 import { ToggleButton, type ToggleButtonProps } from '@contentful/f36-button';
-import { Popover } from '@contentful/f36-popover';
+import { Popover, usePopoverContext } from '@contentful/f36-popover';
 import type { ExpandProps } from '@contentful/f36-core';
-import { useInlineConfigurationPopoverContext } from '../InlineConfigurationPopoverContext';
 
 export type InlineConfigurationPopoverTriggerButtonProps = Omit<
   ToggleButtonProps,
@@ -24,9 +23,7 @@ export const InlineConfigurationPopoverTriggerButton = React.forwardRef<
   HTMLButtonElement,
   ExpandProps<InlineConfigurationPopoverTriggerButtonProps>
 >(function InlineConfigurationPopoverTriggerButton(props, ref) {
-  const { isOpen } = useInlineConfigurationPopoverContext(
-    'InlineConfigurationPopover.TriggerButton',
-  );
+  const isOpen = usePopoverContext()?.isOpen ?? false;
 
   return (
     <Popover.Trigger ref={ref as React.Ref<HTMLElement>}>

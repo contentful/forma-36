@@ -3,14 +3,15 @@ import { cx } from '@emotion/css';
 import { IconButton } from '@contentful/f36-button';
 import { DragHandle } from '@contentful/f36-drag-handle';
 import { XIcon } from '@contentful/f36-icons';
+import { Caption, Subheading } from '@contentful/f36-typography';
 import {
+  Flex,
   useId,
   type CommonProps,
   type ExpandProps,
   type PropsWithHTMLElement,
 } from '@contentful/f36-core';
-import { usePopoverContext } from '@contentful/f36-popover';
-import { MOVE_STEP, usePanelMove } from '../usePanelMove';
+import { MOVE_STEP } from '../usePanelMove';
 import { getInlineConfigurationPopoverPanelStyles } from './InlineConfigurationPopoverPanel.styles';
 
 const DEFAULT_LABELS = {
@@ -36,9 +37,10 @@ export type InlineConfigurationPopoverPanelProps = PropsWithHTMLElement<
     /** The settings. They scroll when the panel reaches its maximum height */
     children?: React.ReactNode;
     /**
-     * Shows a drag handle before the title. Drag the header to move the
-     * panel, or focus the handle and use the arrow keys (Shift for bigger
-     * steps). The position resets when the panel unmounts.
+     * Shows a drag handle before the title and makes the header draggable.
+     * It only moves the panel when `dragProps` and `moveBy` are passed, as
+     * `InlineConfigurationPopover.Content` does. Arrow keys on the handle
+     * move by 16px (Shift for bigger steps).
      *
      * @default false
      */
@@ -53,13 +55,27 @@ export type InlineConfigurationPopoverPanelProps = PropsWithHTMLElement<
     descriptionId?: string;
     /** Accessible names of the buttons. They never contain the title */
     labels?: Partial<typeof DEFAULT_LABELS>;
+    /** Pointer handlers that start a drag, spread on the header when `isDraggable` */
+    dragProps?: Pick<
+      React.HTMLAttributes<HTMLElement>,
+      'onMouseDown' | 'onPointerDown'
+    >;
+    /** Moves whatever contains the panel by a delta in px, for the drag handle's arrow keys */
+    moveBy?: (dx: number, dy: number) => void;
+    /**
+     * Draws the white background, radius and shadow. Turn it off when
+     * the surrounding element already is the surface.
+     *
+     * @default true
+     */
+    withSurface?: boolean;
   },
   'div'
 >;
 
 /**
  * Title bar, scrollable body and optional footer. It knows nothing about
- * positioning, so it works docked, inline or inside the popover.
+ * positioning or its width, so it works docked, inline or inside the popover.
  */
 export const InlineConfigurationPopoverPanel = React.forwardRef<
   HTMLDivElement,
@@ -75,6 +91,9 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
     titleId: titleIdProp,
     descriptionId,
     labels: labelsProp,
+    dragProps,
+    moveBy,
+    withSurface = true,
     className,
     testId = 'cf-ui-inline-configuration-popover-panel',
     onKeyDown,
@@ -84,15 +103,6 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
   const generatedId = useId(undefined, 'inline-configuration-popover-title');
   const titleId = titleIdProp ?? generatedId;
   const styles = getInlineConfigurationPopoverPanelStyles();
-  const panelRef = React.useRef<HTMLDivElement>(null);
-  const popover = usePopoverContext();
-  const position = !popover
-    ? undefined
-    : popover.isPositioned
-      ? `${popover.x},${popover.y}`
-      : null;
-  const { moveBy, dragProps, style } = usePanelMove(panelRef, position);
-
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
     const target = event.target as HTMLElement;
@@ -113,24 +123,23 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
     if (!direction) return;
     event.preventDefault();
     const step = event.shiftKey ? MOVE_STEP * 4 : MOVE_STEP;
-    moveBy(direction[0] * step, direction[1] * step);
+    moveBy?.(direction[0] * step, direction[1] * step);
   };
 
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div
       {...rest}
-      ref={(node) => {
-        panelRef.current = node;
-        if (typeof propRef === 'function') propRef(node);
-        else if (propRef) propRef.current = node;
-      }}
-      className={cx(styles.panel, className)}
-      style={style}
+      ref={propRef}
+      className={cx(styles.panel, withSurface && styles.surface, className)}
       data-test-id={testId}
       onKeyDown={handleKeyDown}
     >
-      <div
+      <Flex
+        alignItems="center"
+        gap="spacingXs"
+        padding="spacingXs"
+        paddingLeft="spacingS"
         className={cx(styles.header, isDraggable && styles.draggable)}
         {...(isDraggable ? dragProps : {})}
       >
@@ -144,13 +153,20 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
           />
         )}
         <div className={styles.titleBar}>
-          <h2 id={titleId} className={styles.title}>
+          <Subheading
+            id={titleId}
+            as="h2"
+            fontSize="fontSizeM"
+            lineHeight="lineHeightM"
+            marginBottom="none"
+            isTruncated
+          >
             {title}
-          </h2>
+          </Subheading>
           {description && (
-            <div id={descriptionId} className={styles.description}>
+            <Caption id={descriptionId} as="div" fontColor="gray500">
               {description}
-            </div>
+            </Caption>
           )}
         </div>
         {onClose && (
@@ -162,9 +178,26 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
             onClick={onClose}
           />
         )}
-      </div>
-      <div className={styles.body}>{children}</div>
-      {footer && <div className={styles.footer}>{footer}</div>}
+      </Flex>
+      <Flex
+        flexDirection="column"
+        gap="spacingS"
+        padding="spacingM"
+        className={styles.body}
+      >
+        {children}
+      </Flex>
+      {footer && (
+        <Flex
+          gap="spacingXs"
+          padding="spacingXs"
+          paddingLeft="spacingS"
+          paddingRight="spacingS"
+          className={styles.footer}
+        >
+          {footer}
+        </Flex>
+      )}
     </div>
   );
 });
