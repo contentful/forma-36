@@ -1,5 +1,15 @@
 # Change Log
 
+## 6.37.0
+
+### Patch Changes
+
+- Updated dependencies [[`e3e90d2`](https://github.com/contentful/forma-36/commit/e3e90d28ffe980d353c8de64d8160696e983b290)]:
+  - @contentful/f36-icons@6.37.0
+  - @contentful/f36-button@6.37.0
+  - @contentful/f36-core@6.37.0
+  - @contentful/f36-typography@6.37.0
+
 ## 6.36.0
 
 ### Patch Changes

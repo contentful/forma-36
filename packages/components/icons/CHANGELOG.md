@@ -1,5 +1,17 @@
 # Change Log
 
+## 6.37.0
+
+### Minor Changes
+
+- [#3822](https://github.com/contentful/forma-36/pull/3822) [`e3e90d2`](https://github.com/contentful/forma-36/commit/e3e90d28ffe980d353c8de64d8160696e983b290) Thanks [@toniwowtscherk](https://github.com/toniwowtscherk)! - Add TrafficSignIcon from Phosphor with Default/Active variants
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-core@6.37.0
+  - @contentful/f36-icon@6.37.0
+
 ## 6.36.0
 
 ### Patch Changes
