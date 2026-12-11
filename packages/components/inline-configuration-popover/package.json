@@ -39,6 +39,7 @@
     "access": "public"
   },
   "devDependencies": {
+    "@contentful/f36-badge": "^6.29.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1"

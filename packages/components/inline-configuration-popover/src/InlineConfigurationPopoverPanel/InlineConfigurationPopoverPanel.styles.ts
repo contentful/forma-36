@@ -19,6 +19,12 @@ export const getInlineConfigurationPopoverPanelStyles = () => ({
     flex: 1,
     minWidth: 0,
   }),
+  title: css({
+    display: 'flex',
+    alignItems: 'center',
+    minWidth: 0,
+    overflowWrap: 'anywhere',
+  }),
   draggable: css({ cursor: 'grab', touchAction: 'none' }),
   body: css({
     minHeight: 0,

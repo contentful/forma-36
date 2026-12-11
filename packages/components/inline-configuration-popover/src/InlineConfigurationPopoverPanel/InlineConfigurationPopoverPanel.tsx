@@ -1,5 +1,6 @@
 import React from 'react';
 import { cx } from '@emotion/css';
+import tokens from '@contentful/f36-tokens';
 import { IconButton } from '@contentful/f36-button';
 import { DragHandle } from '@contentful/f36-drag-handle';
 import { XIcon } from '@contentful/f36-icons';
@@ -28,9 +29,15 @@ const ARROWS: Record<string, [number, number]> = {
 
 export type InlineConfigurationPopoverPanelProps = PropsWithHTMLElement<
   CommonProps & {
-    /** Names the item being configured, e.g. "Blog post" */
-    title: string;
-    /** Short text under the title, e.g. "Reference, required" */
+    /**
+     * Names the item being configured and the dialog, e.g. "Blog post". Text
+     * or any inline component, such as a Badge
+     */
+    title: React.ReactNode;
+    /**
+     * Short text next to the title, e.g. "Reference, required". It wraps
+     * below the title when there isn't room. Text or any inline component
+     */
     description?: React.ReactNode;
     /** Secondary actions such as Reset. Don't add Save or Cancel */
     footer?: React.ReactNode;
@@ -152,14 +159,19 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
             onKeyDown={handleArrowKey}
           />
         )}
-        <div className={styles.titleBar}>
+        <Flex
+          className={styles.titleBar}
+          alignItems="center"
+          flexWrap="wrap"
+          gap={`${tokens.spacing2Xs} ${tokens.spacingXs}`}
+        >
           <Subheading
             id={titleId}
             as="h2"
             fontSize="fontSizeM"
             lineHeight="lineHeightM"
             marginBottom="none"
-            isTruncated
+            className={styles.title}
           >
             {title}
           </Subheading>
@@ -168,7 +180,7 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
               {description}
             </Caption>
           )}
-        </div>
+        </Flex>
         {onClose && (
           <IconButton
             variant="transparent"

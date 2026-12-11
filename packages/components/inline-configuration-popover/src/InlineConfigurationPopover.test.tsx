@@ -3,6 +3,7 @@ import React, { useRef, useState } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Popover } from '@contentful/f36-popover';
+import { Badge } from '@contentful/f36-badge';
 import { expectNoA11yViolations } from '@/scripts/test/expectNoA11yViolations';
 
 import { InlineConfigurationPopover } from '.';
@@ -105,6 +106,23 @@ describe('InlineConfigurationPopover', () => {
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(edit()).toHaveFocus();
+  });
+
+  it('accepts a component as the title and still names the dialog', async () => {
+    render(
+      <InlineConfigurationPopover isOpen>
+        <InlineConfigurationPopover.TriggerButton>
+          Edit
+        </InlineConfigurationPopover.TriggerButton>
+        <InlineConfigurationPopover.Content
+          title={<Badge variant="featured">Blog post</Badge>}
+          description="Reference, required"
+        />
+      </InlineConfigurationPopover>,
+    );
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveAccessibleName('Blog post');
+    expect(dialog).toHaveAccessibleDescription('Reference, required');
   });
 
   it('starts focus at the top and tabs down in visual order', async () => {

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { css } from '@emotion/css';
 import tokens from '@contentful/f36-tokens';
-import { Button, Multiselect, Text } from '@contentful/f36-components';
-import { ArrowCounterClockwiseIcon } from '@contentful/f36-icons';
+import { Badge, Button, Multiselect, Text } from '@contentful/f36-components';
+import { ArrowCounterClockwiseIcon, VariableIcon } from '@contentful/f36-icons';
 import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration-popover';
 
 const rowStyles = css({
@@ -47,7 +47,11 @@ export default function InlineConfigurationPopoverBasicExample() {
       </InlineConfigurationPopover.Anchor>
       <InlineConfigurationPopover.Content
         isDraggable
-        title="Tags"
+        title={
+          <Badge variant="featured" size="small" startIcon={<VariableIcon />}>
+            Tags
+          </Badge>
+        }
         description="Reference, optional"
         footer={
           <Button

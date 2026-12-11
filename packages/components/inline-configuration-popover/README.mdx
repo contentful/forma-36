@@ -42,7 +42,7 @@ The trigger takes a text label or an icon:
 
 ## Examples
 
-The panel lines up with the whole row while the row's button is the trigger. Put any settings in `Content`. With `isDraggable`, a drag handle appears before the title: drag the header, or focus the handle and use the arrow keys (Shift for bigger steps). The `footer` holds secondary actions such as Reset.
+The panel lines up with the whole row while the row's button is the trigger. `title` and `description` sit on one line and wrap when there isn't room. Both take text or an inline component, such as a [Badge](/components/badge); the title also names the dialog. Put any settings in `Content`. With `isDraggable`, a drag handle appears before the title: drag the header, or focus the handle and use the arrow keys (Shift for bigger steps). The `footer` holds secondary actions such as Reset.
 
 ```jsx file=examples/InlineConfigurationPopoverBasicExample.tsx
 
