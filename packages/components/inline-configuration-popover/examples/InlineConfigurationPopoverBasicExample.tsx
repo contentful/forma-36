@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { css } from '@emotion/css';
 import tokens from '@contentful/f36-tokens';
 import { Button, Multiselect, Text } from '@contentful/f36-components';
+import { ArrowCounterClockwiseIcon } from '@contentful/f36-icons';
 import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration-popover';
 
 const rowStyles = css({
@@ -51,6 +52,7 @@ export default function InlineConfigurationPopoverBasicExample() {
           <Button
             size="small"
             variant="transparent"
+            startIcon={<ArrowCounterClockwiseIcon />}
             onClick={() => setSelected([])}
           >
             Reset
