@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { InlineConfigurationPopover } from '../src';
-import Basic from '../examples/InlineConfigurationPopoverBasicExample';
-import List from '../examples/InlineConfigurationPopoverListExample';
+import BasicExample from '../examples/InlineConfigurationPopoverBasicExample';
 
 const meta = {
   title: 'Components/InlineConfigurationPopover',
@@ -41,6 +40,4 @@ export default meta;
 
 type Story = StoryObj<typeof InlineConfigurationPopover>;
 
-export const BasicDraggable: Story = { render: () => <Basic /> };
-
-export const ListWithAnchor: Story = { render: () => <List /> };
+export const Basic: Story = { render: () => <BasicExample /> };

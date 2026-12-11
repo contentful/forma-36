@@ -1,57 +1,74 @@
 import React, { useState } from 'react';
-import {
-  Button,
-  FormControl,
-  Select,
-  Switch,
-} from '@contentful/f36-components';
+import { css } from '@emotion/css';
+import tokens from '@contentful/f36-tokens';
+import { Button, Multiselect, Text } from '@contentful/f36-components';
 import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration-popover';
 
+const rowStyles = css({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: tokens.spacingXs,
+  width: 320,
+  padding: tokens.spacingS,
+  border: `1px solid ${tokens.colorElementMid}`,
+  borderRadius: tokens.borderRadiusMedium,
+});
+
+const tags = ['Travel', 'Food', 'Wellness', 'Culture'];
+
 export default function InlineConfigurationPopoverBasicExample() {
-  const [order, setOrder] = useState('newest');
   const [isOpen, setIsOpen] = useState(false);
-  const [allowOverride, setAllowOverride] = useState(false);
+  const [selected, setSelected] = useState([]);
+
+  const toggle = (event) => {
+    const { checked, value } = event.target;
+    setSelected(
+      checked ? [...selected, value] : selected.filter((tag) => tag !== value),
+    );
+  };
 
   return (
     <InlineConfigurationPopover
       isOpen={isOpen}
       onClose={() => setIsOpen(false)}
-      placement="bottom-start"
+      placement="right-start"
     >
-      <InlineConfigurationPopover.TriggerButton
-        title="Edit Related posts"
-        onClick={() => setIsOpen(!isOpen)}
-      />
+      <InlineConfigurationPopover.Anchor>
+        <div className={rowStyles}>
+          <Text>Tags: {selected.length ? selected.join(', ') : 'not set'}</Text>
+          <InlineConfigurationPopover.TriggerButton
+            title="Edit Tags"
+            onClick={() => setIsOpen(!isOpen)}
+          />
+        </div>
+      </InlineConfigurationPopover.Anchor>
       <InlineConfigurationPopover.Content
         isDraggable
-        title="Related posts"
-        description="Query, optional"
+        title="Tags"
+        description="Reference, optional"
         footer={
           <Button
             size="small"
             variant="transparent"
-            onClick={() => setOrder('newest')}
+            onClick={() => setSelected([])}
           >
             Reset
           </Button>
         }
       >
-        <FormControl marginBottom="none">
-          <FormControl.Label>Order</FormControl.Label>
-          <Select
-            value={order}
-            onChange={(event) => setOrder(event.target.value)}
-          >
-            <Select.Option value="newest">Newest first</Select.Option>
-            <Select.Option value="oldest">Oldest first</Select.Option>
-          </Select>
-        </FormControl>
-        <Switch
-          isChecked={allowOverride}
-          onChange={(event) => setAllowOverride(event.target.checked)}
-        >
-          Let your app override these values
-        </Switch>
+        <Multiselect currentSelection={selected}>
+          {tags.map((tag) => (
+            <Multiselect.Option
+              key={tag}
+              itemId={`tag-${tag}`}
+              value={tag}
+              label={tag}
+              onSelectItem={toggle}
+              isChecked={selected.includes(tag)}
+            />
+          ))}
+        </Multiselect>
       </InlineConfigurationPopover.Content>
     </InlineConfigurationPopover>
   );
