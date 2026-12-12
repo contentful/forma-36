@@ -2,6 +2,7 @@ import React from 'react';
 import type { StoryObj, Meta } from '@storybook/react-vite';
 import { ProgressStepper } from '../src/CompoundProgressStepper';
 import { ProgressStepperProps } from '../src';
+import tokens from '@contentful/f36-tokens';
 
 export default {
   component: ProgressStepper,
@@ -119,6 +120,79 @@ export const ClickableStep: StoryObj<ProgressStepperProps> = {
           <ProgressStepper.Step state="disabled" labelText="Disabled" />
           <ProgressStepper.Step state="error" labelText="Error" />
           <ProgressStepper.Step state="warning" labelText="Warning" />
+        </ProgressStepper>
+      </div>
+    );
+  },
+};
+
+// Fills the canvas up to 750px, so the layout can be checked at narrow widths
+// by resizing the viewport. The outline marks the container edges. The stories
+// use the padded layout because the centered one shrink-wraps the container.
+const getFlushContainerStyle = (
+  orientation: ProgressStepperProps['orientation'],
+) =>
+  orientation === 'vertical'
+    ? getContainerStyle(orientation)
+    : {
+        width: '100%',
+        maxWidth: '750px',
+        outline: `1px dashed ${tokens.gray400}`,
+      };
+
+export const FlushEdges: StoryObj<ProgressStepperProps> = {
+  args: {
+    edgeAlignment: 'flush',
+  },
+  parameters: {
+    layout: 'padded',
+  },
+  render: (args) => {
+    return (
+      <div style={getFlushContainerStyle(args.orientation)}>
+        <ProgressStepper
+          stepStyle="icon"
+          activeStep={2}
+          ariaLabel="Flush progress stepper"
+          {...args}
+          onClick={undefined}
+        >
+          <ProgressStepper.Step state="complete" />
+          <ProgressStepper.Step state="complete" />
+          <ProgressStepper.Step state="active" />
+          <ProgressStepper.Step />
+          <ProgressStepper.Step />
+        </ProgressStepper>
+      </div>
+    );
+  },
+};
+
+export const FlushEdgesWithLabels: StoryObj<ProgressStepperProps> = {
+  args: {
+    edgeAlignment: 'flush',
+  },
+  parameters: {
+    layout: 'padded',
+  },
+  render: (args) => {
+    return (
+      <div style={getFlushContainerStyle(args.orientation)}>
+        <ProgressStepper
+          stepStyle="number"
+          activeStep={2}
+          ariaLabel="Flush progress stepper with labels"
+          {...args}
+          onClick={undefined}
+        >
+          <ProgressStepper.Step
+            state="complete"
+            labelText="Configure audience"
+          />
+          <ProgressStepper.Step state="complete" labelText="Label 2" />
+          <ProgressStepper.Step state="active" labelText="Label 3" />
+          <ProgressStepper.Step labelText="Label 4" />
+          <ProgressStepper.Step labelText="Review and publish" />
         </ProgressStepper>
       </div>
     );

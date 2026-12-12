@@ -9,6 +9,11 @@ export const getStyles = () => {
       margin: 0,
       padding: 0,
     }),
+    horizontalFlushList: css({
+      display: 'flex',
+      margin: 0,
+      padding: 0,
+    }),
     verticalList: (numberOfSteps: number) =>
       css({
         display: 'grid',
