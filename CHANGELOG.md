@@ -8,6 +8,12 @@ The Changelog gives an overview of the changes we've made to Forma 36
 
 <!-- CHANGELOG:INSERT -->
 
+## 12-12-2026
+
+**F36 Icons** `v6.37.0`
+
+- Add TrafficSignIcon from Phosphor with Default/Active variants
+
 ## 02-12-2026
 
 **F36 Modal** `v6.35.0`
