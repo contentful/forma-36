@@ -1,6 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import React, { useRef, useState } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Popover } from '@contentful/f36-popover';
 import { Badge } from '@contentful/f36-badge';
@@ -14,9 +20,19 @@ function Example(props: {
   fallback?: boolean;
   closeOnBlur?: boolean;
   withField?: boolean;
+  onClose?: () => void;
+  isTriggerDisabled?: boolean;
 }) {
-  const { content, fallback, closeOnBlur, withField = true } = props;
+  const {
+    content,
+    fallback,
+    closeOnBlur,
+    withField = true,
+    onClose,
+    isTriggerDisabled,
+  } = props;
   const [open, setOpen] = useState(false);
+  const [value, setValue] = useState('');
   const [removed, setRemoved] = useState(false);
   const [nested, setNested] = useState(false);
   const fallbackRef = useRef<HTMLButtonElement>(null);
@@ -33,12 +49,16 @@ function Example(props: {
       </button>
       <InlineConfigurationPopover
         isOpen={open}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          onClose?.();
+          setOpen(false);
+        }}
         fallbackFocusRef={fallback ? fallbackRef : undefined}
         closeOnBlur={closeOnBlur}
       >
         {!removed && (
           <InlineConfigurationPopover.TriggerButton
+            isDisabled={isTriggerDisabled}
             onClick={() => setOpen(!open)}
           >
             Edit
@@ -49,7 +69,13 @@ function Example(props: {
           description="Reference, required"
           {...content}
         >
-          {withField && <input aria-label="Value" />}
+          {withField && (
+            <input
+              aria-label="Value"
+              value={value}
+              onChange={(event) => setValue(event.target.value)}
+            />
+          )}
           <Popover isOpen={nested} onClose={() => setNested(false)}>
             <Popover.Trigger>
               <button type="button" onClick={() => setNested(!nested)}>
@@ -97,9 +123,11 @@ describe('InlineConfigurationPopover', () => {
 
   it('keeps focus in a field while the parent re-renders', async () => {
     const { user } = await renderOpen();
-    await user.click(screen.getByLabelText('Value'));
+    const field = screen.getByLabelText('Value');
+    await user.click(field);
     await user.keyboard('abc');
-    expect(screen.getByLabelText('Value')).toHaveFocus();
+    expect(field).toHaveValue('abc');
+    expect(field).toHaveFocus();
   });
 
   it('closes with Escape while the dialog itself has focus', async () => {
@@ -107,23 +135,6 @@ describe('InlineConfigurationPopover', () => {
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(edit()).toHaveFocus();
-  });
-
-  it('accepts a component as the title and still names the dialog', async () => {
-    render(
-      <InlineConfigurationPopover isOpen>
-        <InlineConfigurationPopover.TriggerButton>
-          Edit
-        </InlineConfigurationPopover.TriggerButton>
-        <InlineConfigurationPopover.Content
-          title={<Badge variant="featured">Blog post</Badge>}
-          description="Reference, required"
-        />
-      </InlineConfigurationPopover>,
-    );
-    const dialog = screen.getByRole('dialog');
-    expect(dialog).toHaveAccessibleName('Blog post');
-    expect(dialog).toHaveAccessibleDescription('Reference, required');
   });
 
   it('starts focus at the top and tabs down in visual order', async () => {
@@ -138,25 +149,24 @@ describe('InlineConfigurationPopover', () => {
     expect(screen.getByLabelText('Value')).toHaveFocus();
   });
 
-  it('closes on a click outside, but not on the trigger or a nested popup', async () => {
-    const { user } = await renderOpen();
+  it('closes on a click outside, except on the trigger, a nested popup or with closeOnBlur={false}', async () => {
+    const onClose = vi.fn();
+    const { user } = await renderOpen({ onClose });
 
     await user.click(screen.getByRole('button', { name: 'Nested' }));
     await user.click(screen.getByRole('button', { name: 'Inside nested' }));
     expect(
       screen.getByTestId('cf-ui-inline-configuration-popover-content'),
     ).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: 'Fallback' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Fallback' })).toHaveFocus();
 
-    await user.click(edit());
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-  });
-
-  it('stays open on an outside click with closeOnBlur={false}', async () => {
-    const { user } = await renderOpen({ closeOnBlur: false });
+    cleanup();
+    await renderOpen({ closeOnBlur: false });
     await user.click(screen.getByRole('button', { name: 'Fallback' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
@@ -252,30 +262,48 @@ describe('InlineConfigurationPopover', () => {
     });
   });
 
-  it('is draggable by default', async () => {
+  it('is draggable by default, and not with isDraggable={false}', async () => {
     await renderOpen();
     expect(
       screen.getByRole('button', { name: 'Move panel' }),
     ).toBeInTheDocument();
-  });
 
-  it('renders the title bar slot between title and description, outside the name', async () => {
-    await renderOpen({
-      content: { titleBarContent: <Badge>In path</Badge> },
-    });
-    const dialog = screen.getByRole('dialog');
-    const order = [
-      ...dialog.querySelectorAll(
-        'h2, [data-test-id="cf-ui-badge"], [id^="inline-configuration-popover-description"]',
-      ),
-    ].map((el) => (el.tagName === 'H2' ? 'title' : el.textContent));
-    expect(order).toEqual(['title', 'In path', 'Reference, required']);
-    expect(dialog).toHaveAccessibleName('Blog post');
-  });
-
-  it('has no move controls with isDraggable={false}', async () => {
+    cleanup();
     await renderOpen({ content: { isDraggable: false } });
     expect(screen.queryByRole('button', { name: 'Move panel' })).toBeNull();
+  });
+
+  it('does not open from a disabled trigger', async () => {
+    const user = userEvent.setup();
+    render(<Example isTriggerDisabled />);
+
+    expect(edit()).toBeDisabled();
+    await user.click(edit());
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('takes components as title and title bar slot, naming the dialog by the title only', async () => {
+    await renderOpen({
+      content: {
+        title: <Badge variant="featured">Blog post</Badge>,
+        titleBarContent: <Badge>In path</Badge>,
+      },
+    });
+    const dialog = screen.getByRole('dialog');
+    const heading = screen.getByRole('heading', { name: 'Blog post' });
+    const slot = screen.getByText('In path');
+    const description = screen.getByText('Reference, required');
+
+    expect(dialog).toHaveAccessibleName('Blog post');
+    expect(dialog).toHaveAccessibleDescription('Reference, required');
+    expect(heading).not.toContainElement(slot);
+    expect(
+      heading.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      slot.compareDocumentPosition(description) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   it('has no accessibility violations', async () => {
