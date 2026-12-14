@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge, Button, Select } from '@contentful/f36-components';
-import { InlineConfigurationPopover } from '../src';
+import {
+  InlineConfigurationPopover,
+  InlineConfigurationPopoverPanel,
+} from '../src';
 import type { InlineConfigurationPopoverContentProps } from '../src';
 import BasicExample from '../examples/InlineConfigurationPopoverBasicExample';
 
@@ -14,28 +17,8 @@ const meta = {
       InlineConfigurationPopover.TriggerButton['__docgenInfo'],
       InlineConfigurationPopover.Anchor['__docgenInfo'],
       InlineConfigurationPopover.Content['__docgenInfo'],
+      InlineConfigurationPopoverPanel['__docgenInfo'],
     ],
-  },
-  argTypes: {
-    placement: {
-      control: { type: 'select' },
-      options: [
-        'top-start',
-        'top',
-        'top-end',
-        'right-start',
-        'right',
-        'right-end',
-        'bottom-start',
-        'bottom',
-        'bottom-end',
-        'left-start',
-        'left',
-        'left-end',
-      ],
-    },
-    isOpen: { control: { type: 'boolean' } },
-    usePortal: { control: { type: 'boolean' } },
   },
 } satisfies Meta<typeof InlineConfigurationPopover>;
 
@@ -91,7 +74,7 @@ export const WithTwoFooterActions: Story = {
             Reset
           </Button>
           <Button size="small" variant="transparent">
-            Remove from path
+            Clear
           </Button>
         </>
       }

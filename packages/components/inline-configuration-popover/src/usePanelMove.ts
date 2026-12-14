@@ -1,7 +1,5 @@
 import React from 'react';
 
-export const MOVE_STEP = 16;
-
 const fit = (delta: number, before: number, after: number) =>
   Math.max(Math.min(delta, after), -before);
 

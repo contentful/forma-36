@@ -7,9 +7,27 @@ const DEFAULT_OFFSET = 8;
 
 export interface InlineConfigurationPopoverProps extends Pick<
   PopoverProps,
-  'isOpen' | 'onClose' | 'placement' | 'offset' | 'usePortal' | 'closeOnBlur'
+  'isOpen' | 'onClose' | 'placement' | 'offset'
 > {
   children: React.ReactNode;
+
+  /**
+   * Renders the panel at the end of the document instead of next to the
+   * trigger. Next to the trigger keeps it in the tab order, but an
+   * `overflow: hidden` ancestor can clip it.
+   *
+   * @default false
+   */
+  usePortal?: boolean;
+
+  /**
+   * Closes the popover when people click outside. Clicks inside nested
+   * floating layers (Menu, Select, Multiselect) and on the trigger don't
+   * count, and tabbing out never closes it.
+   *
+   * @default true
+   */
+  closeOnBlur?: boolean;
 
   /**
    * Gets focus when the popover closes and its trigger is gone or disabled.
@@ -20,8 +38,9 @@ export interface InlineConfigurationPopoverProps extends Pick<
 
 /**
  * Edits the settings of one item next to that item. Changes apply
- * immediately. It's non-modal: clicking or tabbing outside doesn't close it,
- * only the trigger, the close button and Escape do.
+ * immediately. It's non-modal, with no focus trap. It closes on the trigger,
+ * the Close button, Escape and a click outside (unless
+ * `closeOnBlur={false}`). Tabbing out doesn't close it.
  *
  * Like `Popover`, it is controlled: set `isOpen` from the trigger's `onClick`
  * and reset it in `onClose`.

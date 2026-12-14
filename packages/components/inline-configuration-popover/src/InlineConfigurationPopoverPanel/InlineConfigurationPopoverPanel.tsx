@@ -12,8 +12,9 @@ import {
   type ExpandProps,
   type PropsWithHTMLElement,
 } from '@contentful/f36-core';
-import { MOVE_STEP } from '../usePanelMove';
 import { getInlineConfigurationPopoverPanelStyles } from './InlineConfigurationPopoverPanel.styles';
+
+const MOVE_STEP = 16;
 
 const DEFAULT_LABELS = {
   close: 'Close panel',
@@ -154,7 +155,7 @@ export const InlineConfigurationPopoverPanel = React.forwardRef<
         padding="spacingXs"
         paddingLeft="spacingS"
         className={cx(styles.header, isDraggable && styles.draggable)}
-        {...(isDraggable ? dragProps : {})}
+        {...(isDraggable && dragProps)}
       >
         {isDraggable && (
           <DragHandle

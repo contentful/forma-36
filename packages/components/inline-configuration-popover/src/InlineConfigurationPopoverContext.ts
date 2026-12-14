@@ -1,6 +1,6 @@
 import React from 'react';
 
-export interface InlineConfigurationPopoverContextType {
+interface InlineConfigurationPopoverContextType {
   onClose?: () => void;
   fallbackFocusRef?: React.RefObject<HTMLElement | null>;
   closeOnBlur?: boolean;

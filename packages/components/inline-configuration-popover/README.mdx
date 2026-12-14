@@ -4,7 +4,7 @@ type: 'component'
 status: 'alpha'
 slug: /components/inline-configuration-popover/
 github: 'https://github.com/contentful/forma-36/tree/main/packages/components/inline-configuration-popover'
-storybook: 'https://f36-storybook.contentful.com/?path=/story/components-inlineconfigurationpopover--basic-draggable'
+storybook: 'https://f36-storybook.contentful.com/?path=/story/components-inlineconfigurationpopover--basic'
 typescript: ./src/InlineConfigurationPopover.tsx,./src/InlineConfigurationPopoverTriggerButton/InlineConfigurationPopoverTriggerButton.tsx,./src/InlineConfigurationPopoverAnchor/InlineConfigurationPopoverAnchor.tsx,./src/InlineConfigurationPopoverContent/InlineConfigurationPopoverContent.tsx,./src/InlineConfigurationPopoverPanel/InlineConfigurationPopoverPanel.tsx
 ---
 
@@ -22,7 +22,7 @@ import { InlineConfigurationPopover } from '@contentful/f36-inline-configuration
 
 ## Parts
 
-- `<InlineConfigurationPopover>` is controlled, like [Popover](/components/popover). It takes `isOpen` (default `false`), `onClose`, `placement` (default `left-start`), `offset` (default 8), `usePortal` (default `false`, see Accessibility) and `fallbackFocusRef`.
+- `<InlineConfigurationPopover>` is controlled, like [Popover](/components/popover). It takes `isOpen` (default `false`), `onClose`, `placement` (default `left-start`), `offset` (default 8), `closeOnBlur` (default `true`), `usePortal` (default `false`, see Accessibility) and `fallbackFocusRef`.
 - `<InlineConfigurationPopover.TriggerButton>` is a transparent [ToggleButton](/components/toggle-button) that is active while the popover is open. Pass children for a text button, or `icon` and `aria-label` for an icon-only one. It doesn't open the popover by itself: toggle `isOpen` in its `onClick`.
 - `<InlineConfigurationPopover.Anchor>` (optional) wraps the element the panel lines up with, usually the row that contains the trigger.
 - `<InlineConfigurationPopover.Content>` is the dialog, rendered only while open. It draws the surface (background, radius, shadow), sets the 360px width and 70vh maximum height, and moves as a whole. It takes the Panel props `title`, `description`, `titleBarContent`, `footer`, `isDraggable` (default `true`), `labels` and the settings as children.
@@ -42,7 +42,7 @@ The trigger takes a text label or an icon:
 
 ## Examples
 
-The panel lines up with the whole row while the row's button is the trigger. `title` and `description` sit on one line and wrap when there isn't room. Both take text or an inline component; the title also names the dialog. `titleBarContent` is a slot between them for inline content such as a [Badge](/components/badge), and isn't part of the name. Put any settings in `Content`. It's draggable by default (turn it off with `isDraggable={false}`): a drag handle appears before the title: drag the header, or focus the handle and use the arrow keys (Shift for bigger steps). The `footer` holds secondary actions such as Reset; with two actions, the first sits left and the last sits right.
+The panel lines up with the whole row while the row's button is the trigger. `titleBarContent` is a slot between the title and the description for inline content such as a [Badge](/components/badge). Put the settings in `Content`. The `footer` holds secondary actions such as Reset; with two actions, the first sits left and the last sits right.
 
 ```jsx file=examples/InlineConfigurationPopoverBasicExample.tsx
 

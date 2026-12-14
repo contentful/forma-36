@@ -65,26 +65,29 @@ function OpenContent(
     useInlineConfigurationPopoverContext('InlineConfigurationPopover.Content');
   const styles = getInlineConfigurationPopoverContentStyles();
   const popover = usePopoverContext();
+  if (!popover) {
+    throw new Error(
+      'InlineConfigurationPopover.Content must be used within an InlineConfigurationPopover',
+    );
+  }
   const titleId = useId(undefined, 'inline-configuration-popover-title');
   const descriptionId = useId(
     undefined,
     'inline-configuration-popover-description',
   );
-  const hasDescription = Boolean(panelProps.description);
-  const setDescriptionId = popover?.setDescriptionId;
+  const activeDescriptionId = panelProps.description
+    ? descriptionId
+    : undefined;
+  const { setDescriptionId } = popover;
 
   React.useEffect(() => {
-    setDescriptionId?.(hasDescription ? descriptionId : undefined);
-    return () => setDescriptionId?.(undefined);
-  }, [setDescriptionId, hasDescription, descriptionId]);
+    setDescriptionId(activeDescriptionId);
+    return () => setDescriptionId(undefined);
+  }, [setDescriptionId, activeDescriptionId]);
 
   const node = React.useRef<HTMLElement | null>(null);
   const ref = React.useMemo(() => mergeRefs(node, propRef), [propRef]);
-  const position = !popover
-    ? undefined
-    : popover.isPositioned
-      ? `${popover.x},${popover.y}`
-      : null;
+  const position = popover.isPositioned ? `${popover.x},${popover.y}` : null;
   const { moveBy, dragProps, style } = usePanelMove(node, position);
   const hasFocus = React.useRef(false);
 
@@ -102,7 +105,7 @@ function OpenContent(
     dialog?.addEventListener('keydown', closeOnEscape);
     return () => dialog?.removeEventListener('keydown', closeOnEscape);
   }, [onClose]);
-  const opener = popover?.refs.domReference;
+  const opener = popover.refs.domReference;
 
   React.useEffect(() => {
     if (!closeOnBlur) return;
@@ -110,7 +113,7 @@ function OpenContent(
       const target = event.target as Element;
       const trigger = opener?.current as Element | null | undefined;
       if (
-        target.closest?.('[data-floating-ui-focusable]') ||
+        target.closest('[data-floating-ui-focusable]') ||
         trigger?.contains(target)
       ) {
         return;
@@ -138,7 +141,7 @@ function OpenContent(
   return (
     <Popover.Content
       ref={ref}
-      id={popover?.context.floatingId}
+      id={popover.context.floatingId}
       aria-labelledby={titleId}
       className={cx(styles.container, css(style), className)}
       testId={testId}
@@ -155,7 +158,7 @@ function OpenContent(
         {...panelProps}
         isDraggable={isDraggable}
         titleId={titleId}
-        descriptionId={hasDescription ? descriptionId : undefined}
+        descriptionId={activeDescriptionId}
         onClose={onClose}
         dragProps={dragProps}
         moveBy={moveBy}
