@@ -82,7 +82,6 @@ export const ModalDisplayHeader = ({
           {subtitle && (
             <Text
               id={resolvedSubtitleId}
-              marginLeft="spacingXs"
               fontColor="gray700"
               as="p"
               className={cx(styles.title, styles.subTitle)}

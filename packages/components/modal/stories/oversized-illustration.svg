@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="160" viewBox="0 0 1200 160">
+  <rect width="1200" height="160" rx="12" fill="#e7ebee"/>
+  <rect x="4" y="4" width="1192" height="152" rx="10" fill="none" stroke="#0059c8" stroke-width="4" stroke-dasharray="12 8"/>
+  <path d="M0 0 L1200 160 M1200 0 L0 160" stroke="#0059c8" stroke-opacity=".3" stroke-width="2"/>
+  <text x="600" y="90" text-anchor="middle" font-family="sans-serif" font-size="32" fill="#0059c8">Oversized illustration (1200 × 160)</text>
+</svg>
