@@ -9,7 +9,7 @@ globalThis.it = it;
 globalThis.expect = expect;
 
 describe('v7 codemods', () => {
-  const tsxTests = ['v7/modal'];
+  const tsxTests = ['v7/modal', 'v7/popover'];
   const tsTests = [];
   beforeEach(() => {
     // Silence warnings we show on the transforms for cleaner tests

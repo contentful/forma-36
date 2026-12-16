@@ -153,7 +153,11 @@ export function HeaderOnCloseDiffersOnlyInString({ isShown, log }) {
 export function RenamesModalConfirms(props: ConfirmationModalProps) {
   const {isShown, onConfirm, onCancel} = props;
   return (
-    <ConfirmationModal isShown={isShown} title='Confirmation Modal' onCancel={onCancel} onConfirm={onConfirm}>Body
+    <ConfirmationModal
+      isShown={isShown}
+      title='Confirmation Modal'
+      onCancel={onCancel}
+      onConfirm={onConfirm}>Body
           </ConfirmationModal>
   );
 }

@@ -16,6 +16,11 @@ export const SETUP_CHOICES = [
     value: 'v7/modal',
   },
   {
+    name: 'v7-popover: Do stuff',
+    short: 'Update popover',
+    value: 'v7/popover',
+  },
+  {
     name: 'v6-popper: Update changed placement and offset properties of Popover, Menu and Tooltip after migration from react-popper to floating-ui',
     short: 'Update popover',
     value: 'v6/popover',
