@@ -24,8 +24,7 @@ export function getModalDisplayHeaderStyles() {
     }),
     headingGroup: css({
       paddingTop: tokens.spacingM,
-      paddingLeft: tokens.spacingL,
-      paddingRight: tokens.spacingL,
+      paddingInline: tokens.spacingL,
       width: '100%',
     }),
     buttonContainer: css({
