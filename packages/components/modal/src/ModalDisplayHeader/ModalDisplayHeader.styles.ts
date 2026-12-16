@@ -10,8 +10,7 @@ export function getModalDisplayHeaderStyles() {
     }),
     illustration: css({
       display: 'flex',
-      paddingLeft: tokens.spacing2Xl,
-      paddingRight: tokens.spacing2Xl,
+      paddingInline: tokens.spacing2Xl,
       maxWidth: '100%',
       boxSizing: 'border-box',
       '& > *': { maxWidth: '100%' },
