@@ -1,5 +1,17 @@
 # Change Log
 
+## 6.37.1
+
+### Patch Changes
+
+- [#3826](https://github.com/contentful/forma-36/pull/3826) [`c9ed293`](https://github.com/contentful/forma-36/commit/c9ed293d335997826de3f2ebc5a0af88569cdd0c) Thanks [@Lelith](https://github.com/Lelith)! - Adjust spacing for oversized illustrations and long titles.
+
+- Updated dependencies []:
+  - @contentful/f36-button@6.37.1
+  - @contentful/f36-core@6.37.1
+  - @contentful/f36-icons@6.37.1
+  - @contentful/f36-typography@6.37.1
+
 ## 6.37.0
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # Change Log
 
+## 6.37.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-core@6.37.1
+
 ## 6.37.0
 
 ### Patch Changes
