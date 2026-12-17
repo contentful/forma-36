@@ -8,6 +8,7 @@ import {
 import { Button } from '@contentful/f36-button';
 
 import illustration from './informative-ct-modal.svg';
+import oversizedIllustration from './oversized-illustration.svg';
 import { TextLink } from '@contentful/f36-text-link';
 
 export default {
@@ -63,5 +64,29 @@ function SimpleDemo(props: DisplayModalProps) {
 export const Basic: StoryObj<DisplayModalProps> = {
   render: (props) => {
     return <SimpleDemo {...props} />;
+  },
+};
+
+export const OversizedIllustration: StoryObj<DisplayModalProps> = {
+  render: (props) => {
+    return (
+      <SimpleDemo
+        illustration={
+          <img src={oversizedIllustration} alt="Oversized illustration" />
+        }
+        {...props}
+      />
+    );
+  },
+};
+
+export const LongTitle: StoryObj<DisplayModalProps> = {
+  render: (props) => {
+    return (
+      <SimpleDemo
+        title="It seems you want to downgrade your space licenses. Why would you like to downgrade?"
+        {...props}
+      />
+    );
   },
 };

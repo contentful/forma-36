@@ -6,12 +6,14 @@ export function getModalDisplayHeaderStyles() {
     root: css({
       position: 'relative',
       paddingTop: tokens.spacingM,
-      paddingLeft: tokens.spacingXs,
-      paddingRight: tokens.spacingXs,
       borderRadius: `${tokens.borderRadiusMedium} ${tokens.borderRadiusMedium} 0 0`,
     }),
     illustration: css({
       display: 'flex',
+      paddingInline: tokens.spacing2Xl,
+      maxWidth: '100%',
+      boxSizing: 'border-box',
+      '& > *': { maxWidth: '100%' },
     }),
     title: css({
       textAlign: 'center',
@@ -21,6 +23,8 @@ export function getModalDisplayHeaderStyles() {
     }),
     headingGroup: css({
       paddingTop: tokens.spacingM,
+      paddingInline: tokens.spacingL,
+      width: '100%',
     }),
     buttonContainer: css({
       position: 'absolute',
