@@ -5,7 +5,6 @@ export function getModalDisplayHeaderStyles() {
   return {
     root: css({
       position: 'relative',
-      paddingTop: tokens.spacingM,
       borderRadius: `${tokens.borderRadiusMedium} ${tokens.borderRadiusMedium} 0 0`,
     }),
     illustration: css({
@@ -22,7 +21,6 @@ export function getModalDisplayHeaderStyles() {
       margin: 0,
     }),
     headingGroup: css({
-      paddingTop: tokens.spacingM,
       paddingInline: tokens.spacingL,
       width: '100%',
     }),
@@ -31,7 +29,7 @@ export function getModalDisplayHeaderStyles() {
       width: '32px',
       height: tokens.spacingL,
       right: tokens.spacingXs,
-      top: tokens.spacingXs,
+      top: `-${tokens.spacingXs}`,
     }),
   };
 }

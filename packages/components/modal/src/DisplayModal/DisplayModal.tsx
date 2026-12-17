@@ -51,7 +51,11 @@ export const DisplayModal = ({
               </Modal.Content>
             )}
             {controls && (
-              <Modal.Controls justifyContent="center" {...modalControlsProps}>
+              <Modal.Controls
+                justifyContent="center"
+                {...modalControlsProps}
+                className={cx(modalControlsProps?.className, styles.controls)}
+              >
                 {controls}
               </Modal.Controls>
             )}

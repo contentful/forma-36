@@ -65,8 +65,14 @@ export const ModalDisplayHeader = ({
       className={cx(styles.root, className)}
       testId={testId}
       alignItems="top"
+      flexDirection="column"
     >
-      <Flex flexDirection="column" alignItems="center" flexGrow={1}>
+      <Flex
+        flexDirection="column"
+        gap="spacingM"
+        alignItems="center"
+        flexGrow={1}
+      >
         {illustration && (
           <div className={styles.illustration}>{illustration}</div>
         )}
