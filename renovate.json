@@ -13,7 +13,8 @@
       "groupName": "storybook",
       "description": "Storybook packages and its ESLint plugin must stay on the same major version",
       "matchPackageNames": ["storybook", "eslint-plugin-storybook"],
-      "matchPackagePatterns": ["^@storybook/"]
+      "matchPackagePatterns": ["^@storybook/"],
+      "matchUpdateTypes": ["major"]
     }
   ]
 }
