@@ -1,5 +1,15 @@
 # Change Log
 
+## 6.37.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-core@6.37.2
+  - @contentful/f36-image@6.37.2
+  - @contentful/f36-menu@6.37.2
+  - @contentful/f36-tooltip@6.37.2
+
 ## 6.37.1
 
 ### Patch Changes

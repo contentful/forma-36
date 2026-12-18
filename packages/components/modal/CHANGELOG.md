@@ -1,5 +1,17 @@
 # Change Log
 
+## 6.37.2
+
+### Patch Changes
+
+- [#3831](https://github.com/contentful/forma-36/pull/3831) [`0780d20`](https://github.com/contentful/forma-36/commit/0780d20cdef5611f3ced9c1777a082fca23b7ced) Thanks [@Lelith](https://github.com/Lelith)! - DisplayModal: make `children` optional and only render the content and controls wrappers when `children` / `controls` are provided. Vertical spacing between Modal elements is no longer handled by individual components but by the containers flex gap property.
+
+- Updated dependencies []:
+  - @contentful/f36-button@6.37.2
+  - @contentful/f36-core@6.37.2
+  - @contentful/f36-icons@6.37.2
+  - @contentful/f36-typography@6.37.2
+
 ## 6.37.1
 
 ### Patch Changes
