@@ -20,6 +20,15 @@ peerDependencyRules:
 minimumReleaseAge: 21600
 minimumReleaseAgeExclude:
   - '@fastly/js-compute@3.44.3'
+  - '@fastly/cli@17.3.0'
+  - '@fastly/cli-darwin-arm64@17.3.0'
+  - '@fastly/cli-darwin-x64@17.3.0'
+  - '@fastly/cli-linux-arm64@17.3.0'
+  - '@fastly/cli-linux-x32@17.3.0'
+  - '@fastly/cli-linux-x64@17.3.0'
+  - '@fastly/cli-win32-arm64@17.3.0'
+  - '@fastly/cli-win32-x32@17.3.0'
+  - '@fastly/cli-win32-x64@17.3.0'
   - '@size-limit/file@13.0.1'
   - '@size-limit/preset-big-lib@13.0.1'
   - '@size-limit/time@13.0.1'

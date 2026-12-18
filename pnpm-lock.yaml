@@ -286,8 +286,8 @@ importers:
         version: 3.46.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(typescript@6.0.3)
     devDependencies:
       '@fastly/cli':
-        specifier: 17.2.0
-        version: 17.2.0
+        specifier: 17.3.0
+        version: 17.3.0
       '@fastly/compute-js-static-publish':
         specifier: 6.3.0
         version: 6.3.0(@fastly/js-compute@3.46.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(typescript@6.0.3))
@@ -3580,56 +3580,56 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fastly/cli-darwin-arm64@17.2.0':
-    resolution: {integrity: sha512-AqYiyFVT+L2p5tS3NQOjF/h+8KAkrsg0qLPdoEh6uWgaStolBAz9WN/8JX94ua8ND9Cb65haV8ulrwCVnvDrvg==}
+  '@fastly/cli-darwin-arm64@17.3.0':
+    resolution: {integrity: sha512-FdH5F2ZwwLSDdmR6MrrhG38SXX4//uHZvZmLLq3poPZrdSP65y766UtG81WM/sxmFY+nv8sbeuJHWqGOqs47+Q==}
     cpu: [arm64]
     os: [darwin]
     hasBin: true
 
-  '@fastly/cli-darwin-x64@17.2.0':
-    resolution: {integrity: sha512-wzSNHTcqUGR8STtXUCfQ3dAIjnyuEmQGCvpuvOdfjfAOgVgsmvp5cl2VCBzoy6mEZaRIdFWJHCyMMC/b0KfnTg==}
+  '@fastly/cli-darwin-x64@17.3.0':
+    resolution: {integrity: sha512-DUG52GzSjreJLIX07IhsBRi96nUAVhrX7GakW862S5ZYdvG5mQXHFB+wG/YutCa2xt0y92G5vKFxkg/LzdN44A==}
     cpu: [x64]
     os: [darwin]
     hasBin: true
 
-  '@fastly/cli-linux-arm64@17.2.0':
-    resolution: {integrity: sha512-t5noBTcomo+lV9sB+5hxKZ1NLLaCTu9ijFc23Z4AnGM8r1oOYFznrX3NTI2OrNtV8l7Jr99c3MpJBK3crhUDvQ==}
+  '@fastly/cli-linux-arm64@17.3.0':
+    resolution: {integrity: sha512-Ee3cDRP3Sxf584YXSxIRpdAjuHIhimMXXRei7ZNWLEHduRxv+B2VHKKPkuCLenXpPpTPWSXoY+47wampuI3ekg==}
     cpu: [arm64]
     os: [linux]
     hasBin: true
 
-  '@fastly/cli-linux-x32@17.2.0':
-    resolution: {integrity: sha512-dPSsE+qvIhy+uzxwSuDnRVIi16TXyMZj2ovQTdzmNmLuQyp4ZYzgaVrsxvrlLhedBb1Q1u9FClrY8xR/HVBJwA==}
+  '@fastly/cli-linux-x32@17.3.0':
+    resolution: {integrity: sha512-3zm5fQ4sz1ZwH1lP7ARoG7iGRtbpQPr9hE5uEij+aqVOBqyc0qWdnENmF34Fahn1ZUspH1znWWleSLjGsm4drw==}
     cpu: [x32]
     os: [linux]
     hasBin: true
 
-  '@fastly/cli-linux-x64@17.2.0':
-    resolution: {integrity: sha512-d+Qnl5Y8o/SynxSZxEdEJ8N1MaOoBTpsz9eRZWAXrr78gdcInedQ32n/m09JJxAymb3OlcAWEMrTMRt6FukShw==}
+  '@fastly/cli-linux-x64@17.3.0':
+    resolution: {integrity: sha512-YoXjlaH4qX+0B8uyeukTpgPTu1rEI0XNnEtphJEAUZegw+e0X6VoPoiqNXABFXTtB/BoLtgIloC3HNww+8kUYw==}
     cpu: [x64]
     os: [linux]
     hasBin: true
 
-  '@fastly/cli-win32-arm64@17.2.0':
-    resolution: {integrity: sha512-CRFfsu8yE5Hx1XtQAEZxEO7+p0oV+7cvkU5Yc/vkOc2gXoLZ6wneN92OEhH5mPTqzJs8pP+SCjLSuZ+a0K1cew==}
+  '@fastly/cli-win32-arm64@17.3.0':
+    resolution: {integrity: sha512-uHtd7X6FNWFU6Ax47IwsmS611lJLwpbuKU1RV2pP+pbYqTt0fqJairZLC4NNVG5UgywsXhq6ghukrg3UDyuirA==}
     cpu: [arm64]
     os: [win32]
     hasBin: true
 
-  '@fastly/cli-win32-x32@17.2.0':
-    resolution: {integrity: sha512-9roJGYuSiYxQiKzdQ9qHpZ0fVyiYjly52t88lmB5eHRZUhZK7nkIp3GvMQJ1hfMtJY0snqlnlj54+WlztoUoHg==}
+  '@fastly/cli-win32-x32@17.3.0':
+    resolution: {integrity: sha512-mmjeKd3YYgvs4HosWJkM/tzvGU76K8ccD0T68TozNEO+gXDZn3tfOSkRphh9HDqDAByNgP125rSz8ywIsqsTHw==}
     cpu: [x32]
     os: [win32]
     hasBin: true
 
-  '@fastly/cli-win32-x64@17.2.0':
-    resolution: {integrity: sha512-f4JHGnS7elta+zsenhCFgT0Jw112nPOOk0IRs7cyuagVJgl0wOTkUwnb5N8tTQatlDJ0GoaLzs6Us94i/s8nSQ==}
+  '@fastly/cli-win32-x64@17.3.0':
+    resolution: {integrity: sha512-4Xye70up7KtTOK37VTHSIt2StPX8iQ49pZj8zWNyZNd+YXxOtgpYmOEkRZEtvSJilahqiEnfwpg2l0tjUmCZGw==}
     cpu: [x64]
     os: [win32]
     hasBin: true
 
-  '@fastly/cli@17.2.0':
-    resolution: {integrity: sha512-xJDYcd6RRgp5ER6O/rU5IEgFDDR6RINjsXTm6dlGaad43IoMsXeSWgC3EVGFZ/FRebNKxyGD0HhrJ1B+1cr83A==}
+  '@fastly/cli@17.3.0':
+    resolution: {integrity: sha512-OEQH7YdHMfppAZJbwgE6eAv/1IclAP+wumv4YYNUXGNHptNeuBQUqmCPpw3g04Ez2FzDsoRHPxJO8wJLwfizlw==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -14416,40 +14416,40 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@fastly/cli-darwin-arm64@17.2.0':
+  '@fastly/cli-darwin-arm64@17.3.0':
     optional: true
 
-  '@fastly/cli-darwin-x64@17.2.0':
+  '@fastly/cli-darwin-x64@17.3.0':
     optional: true
 
-  '@fastly/cli-linux-arm64@17.2.0':
+  '@fastly/cli-linux-arm64@17.3.0':
     optional: true
 
-  '@fastly/cli-linux-x32@17.2.0':
+  '@fastly/cli-linux-x32@17.3.0':
     optional: true
 
-  '@fastly/cli-linux-x64@17.2.0':
+  '@fastly/cli-linux-x64@17.3.0':
     optional: true
 
-  '@fastly/cli-win32-arm64@17.2.0':
+  '@fastly/cli-win32-arm64@17.3.0':
     optional: true
 
-  '@fastly/cli-win32-x32@17.2.0':
+  '@fastly/cli-win32-x32@17.3.0':
     optional: true
 
-  '@fastly/cli-win32-x64@17.2.0':
+  '@fastly/cli-win32-x64@17.3.0':
     optional: true
 
-  '@fastly/cli@17.2.0':
+  '@fastly/cli@17.3.0':
     optionalDependencies:
-      '@fastly/cli-darwin-arm64': 17.2.0
-      '@fastly/cli-darwin-x64': 17.2.0
-      '@fastly/cli-linux-arm64': 17.2.0
-      '@fastly/cli-linux-x32': 17.2.0
-      '@fastly/cli-linux-x64': 17.2.0
-      '@fastly/cli-win32-arm64': 17.2.0
-      '@fastly/cli-win32-x32': 17.2.0
-      '@fastly/cli-win32-x64': 17.2.0
+      '@fastly/cli-darwin-arm64': 17.3.0
+      '@fastly/cli-darwin-x64': 17.3.0
+      '@fastly/cli-linux-arm64': 17.3.0
+      '@fastly/cli-linux-x32': 17.3.0
+      '@fastly/cli-linux-x64': 17.3.0
+      '@fastly/cli-win32-arm64': 17.3.0
+      '@fastly/cli-win32-x32': 17.3.0
+      '@fastly/cli-win32-x64': 17.3.0
 
   '@fastly/compute-js-static-publish@6.3.0(@fastly/js-compute@3.46.0(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(typescript@6.0.3))':
     dependencies:
