@@ -8,6 +8,12 @@ The Changelog gives an overview of the changes we've made to Forma 36
 
 <!-- CHANGELOG:INSERT -->
 
+## 18-12-2026
+
+**F36 Modal** `v6.37.1`
+
+- Adjust spacing for oversized illustrations and long titles.
+
 ## 12-12-2026
 
 **F36 Icons** `v6.37.0`
