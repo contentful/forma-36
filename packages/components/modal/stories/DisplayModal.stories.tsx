@@ -90,3 +90,50 @@ export const LongTitle: StoryObj<DisplayModalProps> = {
     );
   },
 };
+
+function WithoutChildrenDemo(props: DisplayModalProps) {
+  const [isShown, setShown] = useState(true);
+  return (
+    <DisplayModal
+      illustration={<img src={illustration} alt="Content type visualisation" />}
+      title="Setup your first content type"
+      subtitle="It's easy"
+      controls={
+        <Button variant="positive" onClick={() => action('create')()}>
+          Create
+        </Button>
+      }
+      {...props}
+      isShown={isShown}
+      onClose={() => {
+        setShown(false);
+        action('onClose')();
+      }}
+    />
+  );
+}
+
+export const WithoutChildren: StoryObj<DisplayModalProps> = {
+  render: (props) => <WithoutChildrenDemo {...props} />,
+};
+
+function OnlyTitleDemo(props: DisplayModalProps) {
+  const [isShown, setShown] = useState(true);
+  return (
+    <DisplayModal
+      illustration={<img src={illustration} alt="Content type visualisation" />}
+      title="Setup your first content type"
+      subtitle="It's easy"
+      {...props}
+      isShown={isShown}
+      onClose={() => {
+        setShown(false);
+        action('onClose')();
+      }}
+    />
+  );
+}
+
+export const OnlyTitle: StoryObj<DisplayModalProps> = {
+  render: (props) => <OnlyTitleDemo {...props} />,
+};

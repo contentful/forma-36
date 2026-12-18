@@ -20,6 +20,9 @@ export function getModalStyles(props: {
       overflow: 'hidden',
       display: 'flex',
       flexDirection: 'column',
+      paddingTop: tokens.spacingM,
+      paddingBottom: tokens.spacingM,
+      gap: tokens.spacingM,
     }),
     props.allowHeightOverflow
       ? css({

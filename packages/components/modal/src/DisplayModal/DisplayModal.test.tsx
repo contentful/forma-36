@@ -50,4 +50,10 @@ describe('layout', () => {
       screen.getByRole('button', { name: 'Confirm' }),
     );
   });
+
+  it('renders no content or controls wrapper when neither is given', () => {
+    render(<DisplayModal isShown onClose={() => {}} title="Display title" />);
+    expect(screen.queryByTestId('cf-ui-modal-content')).toBeNull();
+    expect(screen.queryByTestId('cf-ui-modal-controls')).toBeNull();
+  });
 });

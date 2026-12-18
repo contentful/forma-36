@@ -5,7 +5,7 @@ export function getModalHeaderStyles() {
   return {
     root: css({
       position: 'relative',
-      padding: `${tokens.spacingM} ${tokens.spacingM} ${tokens.spacingM} ${tokens.spacingL}`,
+      padding: `0 ${tokens.spacingM} ${tokens.spacingM} ${tokens.spacingL}`,
       borderRadius: `${tokens.borderRadiusMedium} ${tokens.borderRadiusMedium} 0 0`,
       borderBottom: `1px solid ${tokens.gray200}`,
     }),

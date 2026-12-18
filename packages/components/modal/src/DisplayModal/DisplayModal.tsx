@@ -8,7 +8,7 @@ import type { ModalControlsProps } from '../ModalControls/ModalControls';
 import { cx } from '@emotion/css';
 import { styles } from './DisplayModal.styles';
 
-export type DisplayModalProps = ModalProps & {
+export type DisplayModalProps = Omit<ModalProps, 'children'> & {
   title: string;
   subtitle?: string;
   illustration?: ModalDisplayHeaderProps['illustration'];
@@ -42,15 +42,23 @@ export const DisplayModal = ({
               illustration={illustration}
               {...modalHeaderProps}
             />
-            <Modal.Content
-              {...modalContentProps}
-              className={cx(modalContentProps?.className, styles.content)}
-            >
-              {children}
-            </Modal.Content>
-            <Modal.Controls justifyContent="center" {...modalControlsProps}>
-              {controls}
-            </Modal.Controls>
+            {children && (
+              <Modal.Content
+                {...modalContentProps}
+                className={cx(modalContentProps?.className, styles.content)}
+              >
+                {children}
+              </Modal.Content>
+            )}
+            {controls && (
+              <Modal.Controls
+                justifyContent="center"
+                {...modalControlsProps}
+                className={cx(modalControlsProps?.className, styles.controls)}
+              >
+                {controls}
+              </Modal.Controls>
+            )}
           </>
         );
       }}
