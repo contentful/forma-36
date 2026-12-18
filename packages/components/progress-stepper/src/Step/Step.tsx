@@ -36,6 +36,11 @@ export interface StepProps extends CommonProps {
   /**
    * Private prop for the ProgressStepper component
    * @private
+   */
+  edgeAlignment?: 'inset' | 'flush';
+  /**
+   * Private prop for the ProgressStepper component
+   * @private
    * @param stepNumber
    */
   onClick?: (stepNumber: number) => void;
@@ -50,8 +55,12 @@ function StepBase(props: StepProps, ref: React.Ref<HTMLLIElement>) {
     stepStyle,
     orientation,
     activeStep,
+    edgeAlignment = 'inset',
     onClick,
   } = props;
+
+  const isHorizontal = orientation === 'horizontal';
+  const isHorizontalFlush = edgeAlignment === 'flush' && isHorizontal;
 
   const isBeforeActiveStep = stepNumber < activeStep;
   const isActiveStep = stepNumber === activeStep;
@@ -99,10 +108,9 @@ function StepBase(props: StepProps, ref: React.Ref<HTMLLIElement>) {
 
     const classNames = cx(
       styles.label,
-      orientation === 'horizontal'
-        ? styles.horizontalLabel
-        : styles.verticalLabel,
+      isHorizontal ? styles.horizontalLabel : styles.verticalLabel,
       {
+        [styles.horizontalFlushLabel]: isHorizontalFlush,
         [styles.incompleteLabel]: state === 'incomplete',
         [styles.disabledLabel]: state === 'disabled',
       },
@@ -159,8 +167,11 @@ function StepBase(props: StepProps, ref: React.Ref<HTMLLIElement>) {
   return (
     <li
       className={
-        orientation === 'horizontal'
-          ? styles.horizontalListItem(isBeforeActiveStep, isActiveStep)
+        isHorizontal
+          ? cx(
+              styles.horizontalListItem(isBeforeActiveStep, isActiveStep),
+              isHorizontalFlush && styles.horizontalFlushListItem,
+            )
           : styles.verticalListItem(isBeforeActiveStep, isActiveStep)
       }
       ref={ref}

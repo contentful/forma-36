@@ -43,6 +43,39 @@ export const getStyles = () => {
         '&:first-child::before': { visibility: 'hidden' },
         '&:last-child::after': { visibility: 'hidden' },
       }),
+    // Composed after horizontalListItem. Inner steps get twice the free space
+    // of the outer ones, so the outer circles sit flush with the container
+    // edges while all circles stay evenly spaced and every label stays inside
+    // its own step. `cx` merges class names, so the label (always the second
+    // child of the list item) is targeted structurally.
+    horizontalFlushListItem: css({
+      flex: '2 1 24px',
+      minWidth: '24px',
+      gridTemplateColumns: 'minmax(0, 1fr) 24px minmax(0, 1fr)',
+      '&:first-child': {
+        flexGrow: 1,
+        gridTemplateColumns: '0 24px minmax(0, 1fr)',
+      },
+      '&:last-child': {
+        flexGrow: 1,
+        gridTemplateColumns: 'minmax(0, 1fr) 24px 0',
+      },
+      '&:only-child': {
+        gridTemplateColumns: '0 24px minmax(0, 1fr)',
+      },
+      '&:first-child > :nth-child(2)': {
+        justifySelf: 'start',
+        textAlign: 'start',
+      },
+      '&:last-child:not(:only-child) > :nth-child(2)': {
+        justifySelf: 'end',
+        textAlign: 'end',
+      },
+    }),
+    horizontalFlushLabel: css({
+      maxWidth: '100%',
+      overflowWrap: 'break-word',
+    }),
     verticalListItem: (isBeforeActiveStep: boolean, isActive: boolean) =>
       css({
         margin: 0,
