@@ -8,6 +8,12 @@ The Changelog gives an overview of the changes we've made to Forma 36
 
 <!-- CHANGELOG:INSERT -->
 
+## 19-12-2026
+
+**F36 Modal** `v6.37.2`
+
+- DisplayModal: make `children` optional and only render the content and controls wrappers when `children` / `controls` are provided. Vertical spacing between Modal elements is no longer handled by individual components but by the containers flex gap property.
+
 ## 18-12-2026
 
 **F36 Modal** `v6.37.1`
