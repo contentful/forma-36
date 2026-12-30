@@ -1,5 +1,14 @@
 # Change Log
 
+## 6.37.3
+
+### Patch Changes
+
+- [#3839](https://github.com/contentful/forma-36/pull/3839) [`795bd75`](https://github.com/contentful/forma-36/commit/795bd751f10ff88698d5b24bd3775f2ed5237edf) Thanks [@Spring3](https://github.com/Spring3)! - Fix Phosphor-based icons being unmounted and remounted on every render. The `as` component passed to `Icon` was recreated on each render, so any re-render (for example a `Tooltip` opening on an `IconButton`) replaced the `<svg>` node. When that happened between mousedown and mouseup, the browser did not dispatch `click` and the first click was lost.
+
+- Updated dependencies []:
+  - @contentful/f36-core@6.37.3
+
 ## 6.37.2
 
 ### Patch Changes

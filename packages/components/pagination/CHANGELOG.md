@@ -1,5 +1,16 @@
 # @contentful/f36-pagination
 
+## 6.37.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @contentful/f36-button@6.37.3
+  - @contentful/f36-core@6.37.3
+  - @contentful/f36-forms@6.37.3
+  - @contentful/f36-icons@6.37.3
+  - @contentful/f36-typography@6.37.3
+
 ## 6.37.2
 
 ### Patch Changes
