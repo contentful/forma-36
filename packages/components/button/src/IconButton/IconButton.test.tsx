@@ -109,6 +109,27 @@ describe('IconButton', () => {
     expect(btn).toHaveAccessibleName('');
   });
 
+  it('keeps the icon svg mounted when the tooltip opens', async () => {
+    // If the pressed node is replaced between mousedown and mouseup the
+    // browser never dispatches `click`, so the first click would be lost.
+    const user = userEvent.setup();
+    render(
+      <IconButton
+        aria-label="Close preview"
+        icon={<EyeIcon testId="eye-icon" />}
+        withTooltip
+        tooltipProps={{ content: 'Close preview', showDelay: 0 }}
+      />,
+    );
+    const iconBefore = screen.getByTestId('eye-icon');
+
+    await user.hover(screen.getByRole('button', { name: /close preview/i }));
+    expect(await screen.findByRole('tooltip')).toBeInTheDocument();
+
+    expect(screen.getByTestId('eye-icon')).toBe(iconBefore);
+    expect(iconBefore.isConnected).toBe(true);
+  });
+
   // TODO: Implement tooltip behavior tests:
   // - Tooltip appears on hover and focus
   // - Tooltip hides on mouse leave and blur
