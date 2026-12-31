@@ -23,6 +23,14 @@ export interface ProgressStepperProps extends CommonProps, MarginProps {
    */
   activeStep?: number;
   /**
+   * How the first and last steps align with the container edges.
+   * `inset` keeps space at both ends so centered labels fit. `flush` aligns
+   * the first step with the start and the last step with the end of the
+   * container. Only applies to the horizontal orientation.
+   * @default inset
+   */
+  edgeAlignment?: 'inset' | 'flush';
+  /**
    * Label to be used on aria-label for the nav element
    */
   ariaLabel: string;
@@ -42,11 +50,17 @@ function ProgressStepperBase(
     orientation = 'horizontal',
     stepStyle = 'number',
     activeStep = 0,
+    edgeAlignment = 'inset',
     testId,
     ariaLabel,
     onClick = null,
   } = props;
   const styles = getStyles();
+  const isHorizontalFlush =
+    edgeAlignment === 'flush' && orientation === 'horizontal';
+  const horizontalListClassName = isHorizontalFlush
+    ? styles.horizontalFlushList
+    : styles.horizontalList;
   const hydratedTestId =
     testId || `cf-ui-progress-stepper-${orientation}-${stepStyle}`;
 
@@ -60,6 +74,7 @@ function ProgressStepperBase(
         orientation,
         stepStyle,
         activeStep,
+        edgeAlignment: isHorizontalFlush ? 'flush' : 'inset',
         key: `steps-rendered-${index}`,
         stepNumber: index,
         onClick,
@@ -82,7 +97,7 @@ function ProgressStepperBase(
       <ol
         className={
           orientation === 'horizontal'
-            ? styles.horizontalList
+            ? horizontalListClassName
             : styles.verticalList(React.Children.toArray(children).length)
         }
       >
