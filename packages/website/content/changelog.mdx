@@ -6,6 +6,12 @@ section: 'introduction'
 
 The Changelog gives an overview of the changes we've made to Forma 36
 
+## 31-12-2026
+
+**F36 Icon** `v6.37.3`
+
+- Fix Phosphor-based icons being unmounted and remounted on every render. The `as` component passed to `Icon` was recreated on each render, so any re-render (for example a `Tooltip` opening on an `IconButton`) replaced the `<svg>` node. When that happened between mousedown and mouseup, the browser did not dispatch `click` and the first click was lost.
+
 ## 19-12-2026
 
 **F36 Modal** `v6.37.2`
