@@ -104,7 +104,7 @@
     "@types/react-dom": "^19.1.9",
     "axe-core": "^4.12.1",
     "chalk": "^6.0.0",
-    "chromatic": "^18.0.0",
+    "chromatic": "^19.0.0",
     "eslint": "^10.0.0",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
